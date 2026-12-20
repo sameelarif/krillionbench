@@ -8,6 +8,14 @@ How well can language models find answers that are both valid and unusual? In [K
 
 [Leaderboard](data/leaderboard.csv) · [Daily scores](data/game_scores.csv) · [Answer rarity](data/rarity.csv) · [Paired comparisons](data/pairwise.csv)
 
+## Predicting rarity
+
+The [decision leaderboard](data/decisions.csv) ranks 29 endpoints on how well they predicted the tiers awarded by Krillion. **Gemini Decision 2** led with **38.75% macro F1**. Drex Max v2 had the highest exact accuracy at 62.42%.
+
+Macro F1 gives equal weight to the six tiers observed among 13,015 nonblank submissions. For each tier, precision measures how often a prediction of that tier was right. Recall measures how many examples of that tier the model found. F1 is their harmonic mean. We average the six F1 scores. Always predicting Deep Cut gets 68.51% accuracy and just 13.55% macro F1.
+
+Each endpoint made 13,300 predictions with no tools or search. Questions were grouped by prompt, with up to 38 shuffled answers per request and a limit of ten for Raven. Models saw the original submissions without the source model or outcome. Confirmed corrections count at the final awarded tier. The 285 blanks count only in all-slot accuracy and the full tier counts. Decision intervals use 2,000 whole-day bootstrap samples.
+
 ## Explore offline
 
 Clone this repository and run the following commands from its root with Python 3.11 or newer. Both scripts use only the standard library.
@@ -17,7 +25,7 @@ python3 dashboard.py
 python3 verify.py
 ```
 
-Open the generated `leaderboard.html` and expand a model for its 50 daily scores and rarity counts. The verifier recomputes the rankings, intervals and paired tests from the daily scores. It also checks that each model’s rarity counts reproduce its total points across all 50 games. Verifying individual submissions would require the original game records.
+Open the generated `leaderboard.html` and expand a model for its 50 daily scores and rarity counts. Select **Decision model** to explore predictions and recall by tier. The verifier recomputes the rankings, intervals and paired tests from the daily scores. It also checks that each model’s rarity counts reproduce its total points across all 50 games. Verifying individual submissions would require the original game records.
 
 ## Results
 
@@ -79,9 +87,11 @@ API time sums the durations of the seven retained responses per game, including 
 | [game_scores.csv](data/game_scores.csv) | 38 | One row per model with a column for each daily score. |
 | [rarity.csv](data/rarity.csv) | 304 | Eight tiers per model. Shares include all 350 slots, including blanks. |
 | [pairwise.csv](data/pairwise.csv) | 703 | Matched score differences, wins, ties, intervals and raw and adjusted p-values. Positive differences favor model A. |
+| [decisions.csv](data/decisions.csv) | 29 | Macro F1, exact accuracy, point error, timings and cost per endpoint. |
+| [decisions.json](data/decisions.json) | 29 | Per-endpoint aggregate statistics and confusion matrices. Rows are actual tiers and columns are predicted tiers. |
 
-Each 95% interval uses 5,000 bootstrap samples of whole days with seed 42137. Pairwise comparisons use daily differences, exact two-sided sign-flip tests and Holm adjustment across all 703 comparisons. **398 pairs** met the adjusted 5% threshold. The intervals are unadjusted. Related topics across days may make the intervals too narrow.
+Each game score interval uses 5,000 bootstrap samples of whole days with seed 42137. Pairwise comparisons use daily differences, exact two-sided sign-flip tests and Holm adjustment across all 703 comparisons. **398 pairs** met the adjusted 5% threshold. The intervals are unadjusted. Related topics across days may make the intervals too narrow.
 
 ## License
 
-This independent, scores-only release includes the analysis code and four CSV tables under the [MIT License](LICENSE). Krillion and provider names belong to their respective owners. Game prompts, individual responses, screen captures, recordings and account data are excluded.
+This independent, scores-only release includes the analysis code and aggregate score tables under the [MIT License](LICENSE). Krillion and provider names belong to their respective owners. Game prompts, individual responses, screen captures, recordings and account data are excluded.

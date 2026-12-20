@@ -1,5 +1,6 @@
 """Recompute the published statistics from daily game totals, offline."""
 import csv
+import json
 import random
 from collections import Counter, defaultdict
 from itertools import combinations
@@ -111,5 +112,45 @@ def verify():
     print(f"Verified {len(scores)} models, {N * len(scores):,} games and {len(pairs)} pairs.")
 
 
+def verify_decisions():
+    """Reconstruct prediction scores from aggregate counts without individual answers."""
+    data = json.loads((DATA / "decisions.json").read_text())
+    table = rows("decisions.csv")
+    labels = data["labels"]
+    check(labels[0] == "Blank" and set(labels) == set(TIERS), "Unexpected tiers")
+    support = Counter()
+    for row in rows("rarity.csv"):
+        support[row["rarity"]] += int(row["count"])
+    counts = [support[t] for t in labels]
+    check(counts == data["support"], "Mismatch with the game results")
+    n = sum(counts[1:])
+    check(len(table) == len(data["models"]) == len({r["model"] for r in table}) == 29,
+          "Unexpected decision roster")
+    last = 1
+    for rank, (row, model) in enumerate(zip(table, data["models"]), 1):
+        check(row["model"] == model["model"], "Model ID mismatch")
+        matrix = model["matrix"]
+        check([sum(line) for line in matrix] == counts and
+              all(len(line) == len(labels) and all(isinstance(x, int) and x >= 0 for x in line)
+                  for line in matrix), "Invalid confusion matrix")
+        # The first row represents blank submissions. A blank prediction
+        # on a real submission still counts as a miss.
+        hits = sum(matrix[i][i] for i in range(1, len(labels)))
+        predicted = list(map(sum, zip(*matrix[1:])))
+        f1 = [2 * matrix[i][i] / (counts[i] + predicted[i])
+              for i in range(1, len(labels)) if counts[i]]
+        macro = sum(f1) / len(f1)
+        check(macro <= last, "Decision ranking out of order")
+        last = macro
+        error = sum(value * abs(TIERS[labels[i]] - TIERS[labels[j]])
+                    for i, line in enumerate(matrix[1:], 1) for j, value in enumerate(line))
+        for record in (row, model):
+            compare(record, rank=rank, n=sum(counts), hits=hits, macro_f1=macro,
+                    accuracy=hits / n, all_accuracy=(hits + matrix[0][0]) / sum(counts),
+                    point_mae=error / n)
+    print(f"Verified {len(table)} decision endpoints and {sum(counts) * len(table):,} predictions.")
+
+
 if __name__ == "__main__":
     verify()
+    verify_decisions()

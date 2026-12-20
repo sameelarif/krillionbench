@@ -11,3 +11,6 @@
 !/data/game_scores.csv
 !/data/rarity.csv
 !/data/pairwise.csv
+!/decision_view.py
+!/data/decisions.json
+!/data/decisions.csv

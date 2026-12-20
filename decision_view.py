@@ -1,0 +1,182 @@
+"""Render the decision track from aggregate scores alone."""
+import json
+
+STYLES = """
+#kb-tabs{display:inline-flex;gap:2px;border:1px solid #354966;border-radius:8px;background:#0a1729;padding:3px;margin-left:auto;flex:none}
+#kb-tabs a{padding:6px 13px;color:#a6b7d4;font:600 13px/1.4 system-ui;text-decoration:none;border-radius:5px}
+#kb-tabs a[aria-current]{color:#76ebff;background:#1b405b;box-shadow:inset 0 0 0 1px #396782}
+#kb-tabs a:hover{color:white}
+#kb-tabs a:focus-visible{outline:2px solid #ffd166}
+.kd-bar{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:12px;margin:0 0 14px}
+.kd-bar #score-bands:not([hidden]){padding-bottom:0}
+#kb-decision{padding-top:22px}
+@media(max-width:700px){
+ .kd-bar #score-bands{width:100%}
+ #kb-tabs{width:100%;box-sizing:border-box}
+ #kb-tabs a{flex:1;text-align:center;padding:6px 2px}
+}
+#kb-decision{font:14px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#e8f1ff}
+#kb-decision [hidden],#kb-game[hidden],#kb-decision[hidden]{display:none}
+.kd-head,.kd-controls{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.kd-head h2{margin:0}
+.kd-head select,.kd-controls button{background:#142843;color:#dcedff;border:1px solid #304867;padding:7px 11px;border-radius:6px;font:500 13px system-ui;cursor:pointer}
+.kd-controls{font-size:13px;color:#a9bddc;margin:10px 0 16px}
+.kd-grid{display:grid;grid-template-columns:32px minmax(190px,1fr) minmax(130px,1fr) 85px 89px 84px 20px;text-align:right;gap:14px;align-items:center;padding:13px 16px}
+.kd-grid>:nth-child(-n+2){text-align:left}
+.kd-grid strong{font:600 15px system-ui;overflow-wrap:anywhere}
+.kd-grid small{display:block;color:#a1b5d4;font:12px/1.6 system-ui}
+.kd-grid>span{font:14px ui-monospace,monospace}
+.kd-grid .kd-rank{color:var(--accent);font-size:13px}
+.kd-grid .kd-rate{display:flex;align-items:center;gap:8px;color:var(--accent);font-weight:bold}
+.kd-line{flex:1;background:#30435d;height:9px;border-radius:1px;overflow:hidden}
+.kd-line span{display:block;height:100%;background:var(--accent)}
+.kd-grid.kd-labels{font:600 11px ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;background:#172a45;color:#a6b7d4}
+#kd-list{border:1px solid #314762;background:#101d33;border-radius:0 0 9px 9px;overflow:hidden}
+#kd-list details+details{border-top:1px solid #293d5b}
+#kd-list summary{list-style:none;cursor:pointer}
+#kd-list summary::-webkit-details-marker{display:none}
+#kd-list summary:hover,#kd-list details[open] summary{background:#152b48}
+#kd-list details[open] .kd-arrow{transform:rotate(180deg)}
+.kd-arrow{text-align:center;color:#4de3ff}
+.kd-info{padding:16px 25px 20px;background:#0b182a}
+.kd-break{display:grid;grid-template-columns:150px minmax(50px,1fr) repeat(3,88px);gap:10px;align-items:center;padding:4px 0;text-align:right}
+.kd-break>:first-child{text-align:left;color:var(--accent)}
+.kd-break .kd-line{height:7px}
+.kd-muted,#kd-method p,.kd-info p{color:#a6b7d4;font-size:13px}
+.kd-info p{margin:10px 0 0;overflow-wrap:anywhere}
+#kd-method{margin:28px 0}
+#kd-method p{margin:8px 0;max-width:92ch}
+#kd-callout{border-left:3px solid #ffd166;padding:10px 15px;background:#13243b;margin-bottom:24px;color:#cfddf4}
+.kd-tag{display:none}
+@media(max-width:940px){
+ .kd-grid{grid-template-columns:25px minmax(155px,1fr) 78px 75px 73px 74px 16px;gap:8px;padding:12px 9px}
+ .kd-grid .kd-line{display:none}.kd-grid .kd-rate{justify-content:end}
+ .kd-break{grid-template-columns:minmax(104px,1fr) minmax(10px,1fr) repeat(3,68px)}
+}
+@media(max-width:660px){
+ .kd-grid.kd-labels{display:none}.kd-grid{grid-template-columns:21px 1fr 1fr 1fr 16px;gap:7px}
+ .kd-grid strong{grid-column:2/4;font-size:14px}.kd-grid .kd-rate{grid-area:1/4;flex-direction:column;align-items:end;gap:2px}
+ .kd-grid .kd-acc{grid-area:2/2}.kd-grid .kd-mae{grid-area:2/3}.kd-grid .kd-price{grid-area:2/4}
+ .kd-grid .kd-arrow{grid-area:1/5}.kd-grid>span{font-size:13px}
+ .kd-tag{display:block;color:#a6b7d4;font:11px system-ui}
+ .kd-break{grid-template-columns:1fr 44px 50px 54px;gap:4px;font-size:12px}
+ .kd-break .kd-line,.kd-spacer{display:none}.kd-info{padding:12px}
+ .kd-controls{font-size:12px}.kd-grid small{font-size:11px}
+}
+"""
+
+HTML = """
+<div id="kb-tabs" role="group" aria-label="Model type">
+ <a href="#games" id="kd-games">LLM</a>
+ <a href="#decisions" id="kd-tab">Decision model</a>
+</div>
+<div id="kb-decision" hidden>
+ <div id="kd-callout"></div>
+ <div class="kd-head"><h2>Rarity prediction</h2>
+  <select id="kd-sort" aria-label="Sort decision models">
+   <option value="macro_f1">Macro F1 · highest</option>
+   <option value="accuracy">Accuracy · highest</option>
+   <option value="point_mae">Point error · lowest</option>
+   <option value="usd">Cost · lowest</option>
+  </select>
+ </div>
+ <div class="kd-controls"><span>Expand a row for tier counts and recall. Rank uses macro F1.</span>
+  <button type="button" id="kd-export">Decision results ↓</button></div>
+ <div class="kd-bar" id="kd-decision-bar"><span class="kd-muted">Macro F1 gives each observed rarity tier equal weight. <a href="#kd-method">How it works</a></span></div>
+ <div class="kd-grid kd-labels"><div>#</div><div>Model</div><div>Macro F1</div><div>Accuracy</div><div>Pt error</div><div>Cost</div><div></div></div>
+ <div id="kd-list"></div>
+ <div id="kd-method">
+  <h2>Reading the predictions</h2>
+  <p>Each model predicted tiers for the same 13,300 slots across 350 prompts. A request grouped 38 shuffled candidates for one prompt, each as a separate question. Raven accepted up to ten at a time. The input hid the source model, final answer corrections, points and tier. No tools or search were requested. Parallel Decisions Fast was excluded because it uses live web evidence.</p>
+  <p>The main metrics cover 13,015 submitted answers, including 1,869 corrected by Krillion. Each original answer is judged against the final tier awarded. The expanded view includes accuracy with the 285 blank slots and shows tier counts across all slots.</p>
+  <p>Precision asks how often the model was right when it predicted a tier. Recall asks how many actual examples of that tier it found. F1 is their harmonic mean. Macro F1 averages the six observed nonblank tiers equally, so rare tiers matter as much as Deep Cut. Predicting an unobserved tier still counts as a miss. Accuracy is the exact tier match rate. Point error is the mean absolute difference on the 0–100 scale.</p>
+  <p>Intervals resample whole days 2,000 times. Costs cover gateway requests for this track. Model aliases and versioned endpoints may overlap. Each row represents the requested endpoint.</p>
+ </div>
+</div>
+"""
+
+SCRIPT = """
+<script>
+(()=>{
+const d=__DECISION_JSON__, el=id=>document.getElementById(id);
+const pct=v=>(100*v).toFixed(1)+'%', fmt=v=>v.toLocaleString('en-US');
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const colors=['#7389aa','#9bacc7','#86baff','#47dfa5','#4de3ff','#ff6578','#bf8aff','#ffd166'];
+const complete=d.models.filter(m=>m.rank);
+const note=el('kd-callout');
+note.textContent=complete.length===d.models.length
+ ? d.models.length+' endpoints · '+fmt(d.n_predictions)+' predictions · $'+d.cost.toFixed(2)+' total. Always guessing Deep Cut gets '+pct(d.baseline.accuracy)+' accuracy and '+pct(d.baseline.macro_f1)+' macro F1.'
+ : fmt(d.n_predictions)+' of '+fmt(d.models.length*d.slots)+' predictions received. Only complete endpoints are ranked.';
+const names={'typesafe-ai':'TypeSafe AI','nace-ai':'Nace AI','openai':'OpenAI','subquadratic':'Subquadratic','convaiinnovations':'Convai','heygen':'HeyGen','scaledown':'ScaleDown','langchain':'LangChain'};
+function detail(m){
+ if(!m.rank)return '<div class="kd-info">'+fmt(m.n)+' of '+fmt(d.slots)+' predictions</div>';
+ const a=m.matrix;
+ const tier=d.labels.map((t,i)=>{
+  const actual=d.support[i],guess=a.reduce((sum,r)=>sum+r[i],0);
+  const recall=actual?a[i][i]/actual:null;
+  return `<div class="kd-break" style="--accent:${colors[i]}"><span>${esc(t)}</span>
+    <div class="kd-line"><span style="width:${pct(recall||0)}"></span></div><span>${fmt(actual)}</span><span>${fmt(guess)}</span><span>${actual?pct(recall):'—'}</span></div>`
+ }).reverse().join('');
+ const ci=m.ci_low==null?'':' · 95% F1 interval '+pct(m.ci_low)+'–'+pct(m.ci_high);
+ return `<div class="kd-info"><div class="kd-break kd-muted"><span>Tier</span><span class="kd-spacer"></span><span>Actual</span><span>Pred.</span><span>Recall</span></div>
+ ${tier}<p>${fmt(m.hits)} correct nonblank · ${pct(m.all_accuracy)} accuracy including blanks${ci}</p>
+ <p>${esc(m.model)} · ${fmt(m.requests)} batches · ${(1000*m.api_seconds/m.requests).toFixed(0)} ms per batch · $${m.usd.toFixed(5)} total</p></div>`;
+}
+function renderDecision(){
+ const field=el('kd-sort').value, direction=['usd','point_mae'].includes(field)?1:-1;
+ const open=new Set([...document.querySelectorAll('#kd-list details[open]')].map(n=>n.dataset.model));
+ el('kd-list').innerHTML=[...d.models].sort((a,b)=>a.rank&&b.rank?direction*(a[field]-b[field]):!!b.rank-!!a.rank).map(m=>{
+  const lab=m.model.split('/')[0], accent=colors[Math.max(2,7-Math.floor((m.rank-1)*6/d.models.length))]||'#a6b7d4';
+  const money=m.rank?'$'+m.usd.toFixed(3):'—';
+  return `<details data-model="${esc(m.model)}" ${open.has(m.model)?'open':''} style="--accent:${accent}">
+   <summary class="kd-grid"><span class="kd-rank">${m.rank||'·'}</span>
+   <strong>${esc(m.name)}<small>${esc(names[lab]||lab[0].toUpperCase()+lab.slice(1))}</small></strong>
+   <span class="kd-rate"><span class="kd-tag">Macro F1</span><span class="kd-line"><span style="width:${pct(m.macro_f1||0)}"></span></span>${m.rank?pct(m.macro_f1):fmt(m.n)}</span>
+   <span class="kd-acc"><span class="kd-tag">Accuracy</span>${m.rank?pct(m.accuracy):'—'}</span>
+   <span class="kd-mae"><span class="kd-tag">Pt error</span>${m.rank?m.point_mae.toFixed(2):'—'}</span>
+   <span class="kd-price"><span class="kd-tag">Cost</span>${money}</span><span class="kd-arrow">⌄</span></summary>${detail(m)}</details>`
+ }).join('');
+}
+el('kd-sort').onchange=renderDecision;
+el('kd-export').onclick=()=>{
+ const a=document.createElement('a');a.download='krillionbench-decisions.json';
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:'application/json'}));a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+};
+const intro=document.querySelector('header p'),original=intro.textContent;
+const method=document.querySelector('a[href="#methods"]');
+function switchTrack(){
+ const active=location.hash==='#decisions'||location.hash==='#kd-method';
+ const tabs=el('kb-tabs'), host=el(active?'kd-decision-bar':'kd-game-bar');
+ const focused=tabs.contains(document.activeElement);
+ if(tabs.parentNode!==host)host.append(tabs);
+ el('kb-decision').hidden=!active; el('kb-game').hidden=active;
+ if(focused)el(active?'kd-tab':'kd-games').focus({preventScroll:true});
+ for(const [id,yes] of [['kd-tab',active],['kd-games',!active]]){
+  if(yes)el(id).setAttribute('aria-current','page');else el(id).removeAttribute('aria-current');
+ }
+ intro.textContent=active?'Can decision models predict the rarity Krillion awarded each answer?':original;
+ if(el('game-footer'))el('game-footer').hidden=active;
+ if(method)method.href=active?'#kd-method':'#methods';
+ if(el('save'))el('save').style.display=active?'none':'';
+ if(active&&!el('kd-list').children.length)renderDecision();
+}
+window.addEventListener('hashchange',switchTrack);
+switchTrack();
+})();
+</script>
+"""
+
+
+def attach(page, source, start, end):
+    """Add the tabs after existing dashboard setup, preserving its original data export."""
+    if not source.exists():
+        return page
+    before, middle = page.split(start, 1)
+    game, after = middle.split(end, 1)
+    page = before + HTML.lstrip() + '<div id="kb-game">' + start + game + '</div>' + end + after
+    page = page.replace('</style>', STYLES.lstrip() + '</style>', 1)
+    raw = json.dumps(json.loads(source.read_text()), separators=(',', ':'), allow_nan=False)
+    script = SCRIPT.replace('__DECISION_JSON__', raw.replace('<', r'\u003c').replace('&', r'\u0026'))
+    where = '</body>' if '</body>' in page else '</html>'
+    return page.replace(where, script.lstrip() + where, 1)

@@ -86,19 +86,20 @@ footer{font-size:13px;margin-top:26px}
  .row strong{grid-column:2/4}.row em{grid-area:1/4}.row .track{display:block;grid-area:2/1/3/3}
  .row span:nth-last-child(2){grid-area:2/3}.row span:last-child{grid-area:2/4}
  .labels{display:none}.panels{display:block;padding:0 12px 18px}
- summary span{white-space:nowrap}
- summary span:nth-last-child(2)::before{content:'API ';font-size:10px;color:#adbed5}
+ summary.row span{white-space:nowrap}
+ summary.row span:nth-last-child(2)::before{content:'API ';font-size:10px;color:#adbed5}
 }
 </style>
-<header><div class="kicker">38 models / 50 dives / 1,900 games</div>
+<header><div class="kicker">38 players / 50 dives / 1,900 games</div>
 <h1>KrillionBench</h1>
 <p>Rarer answers earn more points. Expand a model to see its daily scores and answer distribution.</p></header>
 <main>
+<div class="kd-bar" id="kd-game-bar"><h2>Leaderboard</h2></div>
 <div class="row labels"><span>#</span><span>Model</span><span>Mean score</span>
 <span>/ 700</span><span>API</span><span>USD</span></div>
 <!-- models -->
 </main>
-<footer><p>API time and model cost are averages per game. ≥ marks a lower bound where usage was missing.
+<footer id="game-footer"><p>API time and model cost are averages per game. ≥ marks a lower bound where usage was missing.
 Each bar in the daily chart represents one game. Hover for its score.</p></footer></html>"""
 
 
@@ -109,7 +110,12 @@ def render():
         tiers[item["model"]][item["rarity"]] = item
     body = "".join(model_row(r, games[r["model"]], tiers[r["model"]])
                    for r in rows("leaderboard.csv"))
-    return PAGE.replace("<!-- models -->", body)
+    page = PAGE.replace("<!-- models -->", body)
+    summary = Path(__file__).resolve().parent / "data/decisions.json"
+    if summary.is_file():
+        from decision_view import attach
+        page = attach(page, summary, '<div class="kd-bar"', '</main>')
+    return page
 
 
 if __name__ == "__main__":
