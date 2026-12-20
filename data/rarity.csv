@@ -1,0 +1,305 @@
+model,rarity,points,count,share,slots,corrections
+openai/gpt-6.3-astra,One in a Krillion,100,14,0.04,350,0
+openai/gpt-6.3-astra,Deep Cut,85,269,0.7685714285714286,350,20
+openai/gpt-6.3-astra,Rare,60,60,0.17142857142857143,350,15
+openai/gpt-6.3-astra,Schooler,30,4,0.011428571428571429,350,3
+openai/gpt-6.3-astra,Too Clever,15,0,0.0,350,0
+openai/gpt-6.3-astra,Plankton,10,0,0.0,350,0
+openai/gpt-6.3-astra,Nothing Landed,0,3,0.008571428571428572,350,0
+openai/gpt-6.3-astra,Blank,0,0,0.0,350,0
+openai/gpt-6.2-astra,One in a Krillion,100,6,0.017142857142857144,350,0
+openai/gpt-6.2-astra,Deep Cut,85,258,0.7371428571428571,350,50
+openai/gpt-6.2-astra,Rare,60,52,0.14857142857142858,350,13
+openai/gpt-6.2-astra,Schooler,30,2,0.005714285714285714,350,2
+openai/gpt-6.2-astra,Too Clever,15,0,0.0,350,0
+openai/gpt-6.2-astra,Plankton,10,1,0.002857142857142857,350,1
+openai/gpt-6.2-astra,Nothing Landed,0,31,0.08857142857142856,350,0
+openai/gpt-6.2-astra,Blank,0,0,0.0,350,0
+openai/gpt-6.2-sol,One in a Krillion,100,9,0.025714285714285714,350,2
+openai/gpt-6.2-sol,Deep Cut,85,227,0.6485714285714286,350,55
+openai/gpt-6.2-sol,Rare,60,53,0.15142857142857144,350,19
+openai/gpt-6.2-sol,Schooler,30,5,0.014285714285714285,350,3
+openai/gpt-6.2-sol,Too Clever,15,0,0.0,350,0
+openai/gpt-6.2-sol,Plankton,10,2,0.005714285714285714,350,2
+openai/gpt-6.2-sol,Nothing Landed,0,54,0.15428571428571428,350,0
+openai/gpt-6.2-sol,Blank,0,0,0.0,350,0
+openai/gpt-6.1-sol,One in a Krillion,100,13,0.037142857142857144,350,0
+openai/gpt-6.1-sol,Deep Cut,85,296,0.8457142857142858,350,35
+openai/gpt-6.1-sol,Rare,60,17,0.04857142857142857,350,8
+openai/gpt-6.1-sol,Schooler,30,2,0.005714285714285714,350,2
+openai/gpt-6.1-sol,Too Clever,15,0,0.0,350,0
+openai/gpt-6.1-sol,Plankton,10,2,0.005714285714285714,350,2
+openai/gpt-6.1-sol,Nothing Landed,0,20,0.05714285714285714,350,0
+openai/gpt-6.1-sol,Blank,0,0,0.0,350,0
+openai/gpt-6.1-terra,One in a Krillion,100,8,0.022857142857142857,350,0
+openai/gpt-6.1-terra,Deep Cut,85,292,0.8342857142857143,350,43
+openai/gpt-6.1-terra,Rare,60,35,0.1,350,13
+openai/gpt-6.1-terra,Schooler,30,1,0.002857142857142857,350,1
+openai/gpt-6.1-terra,Too Clever,15,0,0.0,350,0
+openai/gpt-6.1-terra,Plankton,10,0,0.0,350,0
+openai/gpt-6.1-terra,Nothing Landed,0,14,0.04,350,0
+openai/gpt-6.1-terra,Blank,0,0,0.0,350,0
+openai/gpt-6-sol,One in a Krillion,100,10,0.02857142857142857,350,0
+openai/gpt-6-sol,Deep Cut,85,293,0.8371428571428572,350,39
+openai/gpt-6-sol,Rare,60,34,0.09714285714285714,350,13
+openai/gpt-6-sol,Schooler,30,1,0.002857142857142857,350,1
+openai/gpt-6-sol,Too Clever,15,0,0.0,350,0
+openai/gpt-6-sol,Plankton,10,0,0.0,350,0
+openai/gpt-6-sol,Nothing Landed,0,12,0.03428571428571429,350,0
+openai/gpt-6-sol,Blank,0,0,0.0,350,0
+openai/gpt-6-luna,One in a Krillion,100,9,0.025714285714285714,350,1
+openai/gpt-6-luna,Deep Cut,85,242,0.6914285714285714,350,36
+openai/gpt-6-luna,Rare,60,77,0.22,350,12
+openai/gpt-6-luna,Schooler,30,9,0.025714285714285714,350,5
+openai/gpt-6-luna,Too Clever,15,0,0.0,350,0
+openai/gpt-6-luna,Plankton,10,1,0.002857142857142857,350,1
+openai/gpt-6-luna,Nothing Landed,0,12,0.03428571428571429,350,0
+openai/gpt-6-luna,Blank,0,0,0.0,350,0
+openai/gpt-6-astra,One in a Krillion,100,15,0.04285714285714286,350,0
+openai/gpt-6-astra,Deep Cut,85,293,0.8371428571428572,350,35
+openai/gpt-6-astra,Rare,60,24,0.06857142857142857,350,10
+openai/gpt-6-astra,Schooler,30,1,0.002857142857142857,350,1
+openai/gpt-6-astra,Too Clever,15,0,0.0,350,0
+openai/gpt-6-astra,Plankton,10,2,0.005714285714285714,350,2
+openai/gpt-6-astra,Nothing Landed,0,15,0.04285714285714286,350,0
+openai/gpt-6-astra,Blank,0,0,0.0,350,0
+anthropic/claude-fable-5.2,One in a Krillion,100,7,0.02,350,0
+anthropic/claude-fable-5.2,Deep Cut,85,156,0.44571428571428573,350,16
+anthropic/claude-fable-5.2,Rare,60,97,0.27714285714285714,350,11
+anthropic/claude-fable-5.2,Schooler,30,8,0.022857142857142857,350,2
+anthropic/claude-fable-5.2,Too Clever,15,0,0.0,350,0
+anthropic/claude-fable-5.2,Plankton,10,1,0.002857142857142857,350,0
+anthropic/claude-fable-5.2,Nothing Landed,0,4,0.011428571428571429,350,0
+anthropic/claude-fable-5.2,Blank,0,77,0.22,350,0
+anthropic/claude-opus-5.5,One in a Krillion,100,17,0.04857142857142857,350,0
+anthropic/claude-opus-5.5,Deep Cut,85,239,0.6828571428571428,350,10
+anthropic/claude-opus-5.5,Rare,60,85,0.24285714285714285,350,11
+anthropic/claude-opus-5.5,Schooler,30,6,0.017142857142857144,350,2
+anthropic/claude-opus-5.5,Too Clever,15,0,0.0,350,0
+anthropic/claude-opus-5.5,Plankton,10,0,0.0,350,0
+anthropic/claude-opus-5.5,Nothing Landed,0,3,0.008571428571428572,350,0
+anthropic/claude-opus-5.5,Blank,0,0,0.0,350,0
+anthropic/claude-sonnet-5.5,One in a Krillion,100,3,0.008571428571428572,350,0
+anthropic/claude-sonnet-5.5,Deep Cut,85,112,0.32,350,19
+anthropic/claude-sonnet-5.5,Rare,60,96,0.2742857142857143,350,21
+anthropic/claude-sonnet-5.5,Schooler,30,18,0.05142857142857143,350,7
+anthropic/claude-sonnet-5.5,Too Clever,15,0,0.0,350,0
+anthropic/claude-sonnet-5.5,Plankton,10,1,0.002857142857142857,350,1
+anthropic/claude-sonnet-5.5,Nothing Landed,0,67,0.19142857142857142,350,0
+anthropic/claude-sonnet-5.5,Blank,0,53,0.15142857142857144,350,0
+anthropic/claude-haiku-5.5,One in a Krillion,100,2,0.005714285714285714,350,0
+anthropic/claude-haiku-5.5,Deep Cut,85,104,0.29714285714285715,350,26
+anthropic/claude-haiku-5.5,Rare,60,93,0.26571428571428574,350,21
+anthropic/claude-haiku-5.5,Schooler,30,24,0.06857142857142857,350,9
+anthropic/claude-haiku-5.5,Too Clever,15,0,0.0,350,0
+anthropic/claude-haiku-5.5,Plankton,10,4,0.011428571428571429,350,1
+anthropic/claude-haiku-5.5,Nothing Landed,0,83,0.23714285714285716,350,0
+anthropic/claude-haiku-5.5,Blank,0,40,0.11428571428571428,350,0
+google/gemini-4-carbon,One in a Krillion,100,11,0.03142857142857143,350,2
+google/gemini-4-carbon,Deep Cut,85,220,0.6285714285714286,350,31
+google/gemini-4-carbon,Rare,60,69,0.19714285714285715,350,14
+google/gemini-4-carbon,Schooler,30,3,0.008571428571428572,350,1
+google/gemini-4-carbon,Too Clever,15,0,0.0,350,0
+google/gemini-4-carbon,Plankton,10,0,0.0,350,0
+google/gemini-4-carbon,Nothing Landed,0,42,0.12,350,0
+google/gemini-4-carbon,Blank,0,5,0.014285714285714285,350,0
+google/gemini-4-neon,One in a Krillion,100,17,0.04857142857142857,350,0
+google/gemini-4-neon,Deep Cut,85,284,0.8114285714285714,350,18
+google/gemini-4-neon,Rare,60,45,0.12857142857142856,350,7
+google/gemini-4-neon,Schooler,30,0,0.0,350,0
+google/gemini-4-neon,Too Clever,15,0,0.0,350,0
+google/gemini-4-neon,Plankton,10,1,0.002857142857142857,350,1
+google/gemini-4-neon,Nothing Landed,0,3,0.008571428571428572,350,0
+google/gemini-4-neon,Blank,0,0,0.0,350,0
+google/gemini-4-hydrogen,One in a Krillion,100,18,0.05142857142857143,350,0
+google/gemini-4-hydrogen,Deep Cut,85,286,0.8171428571428572,350,31
+google/gemini-4-hydrogen,Rare,60,38,0.10857142857142857,350,4
+google/gemini-4-hydrogen,Schooler,30,0,0.0,350,0
+google/gemini-4-hydrogen,Too Clever,15,0,0.0,350,0
+google/gemini-4-hydrogen,Plankton,10,2,0.005714285714285714,350,2
+google/gemini-4-hydrogen,Nothing Landed,0,6,0.017142857142857144,350,0
+google/gemini-4-hydrogen,Blank,0,0,0.0,350,0
+google/gemini-3.8-flash,One in a Krillion,100,17,0.04857142857142857,350,1
+google/gemini-3.8-flash,Deep Cut,85,247,0.7057142857142857,350,43
+google/gemini-3.8-flash,Rare,60,47,0.13428571428571429,350,11
+google/gemini-3.8-flash,Schooler,30,1,0.002857142857142857,350,0
+google/gemini-3.8-flash,Too Clever,15,0,0.0,350,0
+google/gemini-3.8-flash,Plankton,10,2,0.005714285714285714,350,2
+google/gemini-3.8-flash,Nothing Landed,0,36,0.10285714285714286,350,0
+google/gemini-3.8-flash,Blank,0,0,0.0,350,0
+google/gemini-3.6-flash,One in a Krillion,100,17,0.04857142857142857,350,1
+google/gemini-3.6-flash,Deep Cut,85,271,0.7742857142857142,350,35
+google/gemini-3.6-flash,Rare,60,50,0.14285714285714285,350,10
+google/gemini-3.6-flash,Schooler,30,0,0.0,350,0
+google/gemini-3.6-flash,Too Clever,15,0,0.0,350,0
+google/gemini-3.6-flash,Plankton,10,2,0.005714285714285714,350,2
+google/gemini-3.6-flash,Nothing Landed,0,10,0.02857142857142857,350,0
+google/gemini-3.6-flash,Blank,0,0,0.0,350,0
+google/gemini-3.5-flash-lite,One in a Krillion,100,6,0.017142857142857144,350,0
+google/gemini-3.5-flash-lite,Deep Cut,85,263,0.7514285714285714,350,42
+google/gemini-3.5-flash-lite,Rare,60,51,0.1457142857142857,350,15
+google/gemini-3.5-flash-lite,Schooler,30,1,0.002857142857142857,350,0
+google/gemini-3.5-flash-lite,Too Clever,15,0,0.0,350,0
+google/gemini-3.5-flash-lite,Plankton,10,1,0.002857142857142857,350,1
+google/gemini-3.5-flash-lite,Nothing Landed,0,28,0.08,350,0
+google/gemini-3.5-flash-lite,Blank,0,0,0.0,350,0
+google/gemini-3.1-pro-preview,One in a Krillion,100,12,0.03428571428571429,350,0
+google/gemini-3.1-pro-preview,Deep Cut,85,221,0.6314285714285715,350,17
+google/gemini-3.1-pro-preview,Rare,60,105,0.3,350,12
+google/gemini-3.1-pro-preview,Schooler,30,7,0.02,350,2
+google/gemini-3.1-pro-preview,Too Clever,15,0,0.0,350,0
+google/gemini-3.1-pro-preview,Plankton,10,0,0.0,350,0
+google/gemini-3.1-pro-preview,Nothing Landed,0,5,0.014285714285714285,350,0
+google/gemini-3.1-pro-preview,Blank,0,0,0.0,350,0
+google/gemini-helium,One in a Krillion,100,20,0.05714285714285714,350,1
+google/gemini-helium,Deep Cut,85,278,0.7942857142857143,350,19
+google/gemini-helium,Rare,60,43,0.12285714285714286,350,7
+google/gemini-helium,Schooler,30,0,0.0,350,0
+google/gemini-helium,Too Clever,15,0,0.0,350,0
+google/gemini-helium,Plankton,10,2,0.005714285714285714,350,2
+google/gemini-helium,Nothing Landed,0,7,0.02,350,0
+google/gemini-helium,Blank,0,0,0.0,350,0
+spacexai/grok-4.7,One in a Krillion,100,13,0.037142857142857144,350,2
+spacexai/grok-4.7,Deep Cut,85,287,0.82,350,30
+spacexai/grok-4.7,Rare,60,40,0.11428571428571428,350,11
+spacexai/grok-4.7,Schooler,30,0,0.0,350,0
+spacexai/grok-4.7,Too Clever,15,0,0.0,350,0
+spacexai/grok-4.7,Plankton,10,1,0.002857142857142857,350,1
+spacexai/grok-4.7,Nothing Landed,0,9,0.025714285714285714,350,0
+spacexai/grok-4.7,Blank,0,0,0.0,350,0
+spacexai/grok-4.6,One in a Krillion,100,14,0.04,350,0
+spacexai/grok-4.6,Deep Cut,85,246,0.7028571428571428,350,23
+spacexai/grok-4.6,Rare,60,71,0.20285714285714285,350,12
+spacexai/grok-4.6,Schooler,30,5,0.014285714285714285,350,1
+spacexai/grok-4.6,Too Clever,15,0,0.0,350,0
+spacexai/grok-4.6,Plankton,10,1,0.002857142857142857,350,1
+spacexai/grok-4.6,Nothing Landed,0,13,0.037142857142857144,350,0
+spacexai/grok-4.6,Blank,0,0,0.0,350,0
+spacexai/grok-4.5,One in a Krillion,100,8,0.022857142857142857,350,1
+spacexai/grok-4.5,Deep Cut,85,215,0.6142857142857143,350,22
+spacexai/grok-4.5,Rare,60,109,0.31142857142857144,350,16
+spacexai/grok-4.5,Schooler,30,6,0.017142857142857144,350,5
+spacexai/grok-4.5,Too Clever,15,0,0.0,350,0
+spacexai/grok-4.5,Plankton,10,1,0.002857142857142857,350,0
+spacexai/grok-4.5,Nothing Landed,0,11,0.03142857142857143,350,0
+spacexai/grok-4.5,Blank,0,0,0.0,350,0
+spacexai/grok-4.3,One in a Krillion,100,5,0.014285714285714285,350,1
+spacexai/grok-4.3,Deep Cut,85,209,0.5971428571428572,350,13
+spacexai/grok-4.3,Rare,60,109,0.31142857142857144,350,14
+spacexai/grok-4.3,Schooler,30,11,0.03142857142857143,350,5
+spacexai/grok-4.3,Too Clever,15,0,0.0,350,0
+spacexai/grok-4.3,Plankton,10,1,0.002857142857142857,350,1
+spacexai/grok-4.3,Nothing Landed,0,15,0.04285714285714286,350,0
+spacexai/grok-4.3,Blank,0,0,0.0,350,0
+spacexai/grok-4.20-reasoning,One in a Krillion,100,2,0.005714285714285714,350,0
+spacexai/grok-4.20-reasoning,Deep Cut,85,165,0.4714285714285714,350,11
+spacexai/grok-4.20-reasoning,Rare,60,111,0.3171428571428571,350,10
+spacexai/grok-4.20-reasoning,Schooler,30,3,0.008571428571428572,350,1
+spacexai/grok-4.20-reasoning,Too Clever,15,0,0.0,350,0
+spacexai/grok-4.20-reasoning,Plankton,10,1,0.002857142857142857,350,1
+spacexai/grok-4.20-reasoning,Nothing Landed,0,4,0.011428571428571429,350,0
+spacexai/grok-4.20-reasoning,Blank,0,64,0.18285714285714286,350,0
+spacexai/grok-4.20-non-reasoning,One in a Krillion,100,3,0.008571428571428572,350,0
+spacexai/grok-4.20-non-reasoning,Deep Cut,85,66,0.18857142857142858,350,11
+spacexai/grok-4.20-non-reasoning,Rare,60,104,0.29714285714285715,350,20
+spacexai/grok-4.20-non-reasoning,Schooler,30,45,0.12857142857142856,350,12
+spacexai/grok-4.20-non-reasoning,Too Clever,15,0,0.0,350,0
+spacexai/grok-4.20-non-reasoning,Plankton,10,26,0.07428571428571429,350,5
+spacexai/grok-4.20-non-reasoning,Nothing Landed,0,75,0.21428571428571427,350,0
+spacexai/grok-4.20-non-reasoning,Blank,0,31,0.08857142857142856,350,0
+deepseek/deepseek-v4-pro-0813,One in a Krillion,100,8,0.022857142857142857,350,0
+deepseek/deepseek-v4-pro-0813,Deep Cut,85,280,0.8,350,41
+deepseek/deepseek-v4-pro-0813,Rare,60,39,0.11142857142857143,350,16
+deepseek/deepseek-v4-pro-0813,Schooler,30,4,0.011428571428571429,350,1
+deepseek/deepseek-v4-pro-0813,Too Clever,15,0,0.0,350,0
+deepseek/deepseek-v4-pro-0813,Plankton,10,1,0.002857142857142857,350,1
+deepseek/deepseek-v4-pro-0813,Nothing Landed,0,18,0.05142857142857143,350,0
+deepseek/deepseek-v4-pro-0813,Blank,0,0,0.0,350,0
+deepseek/deepseek-v4.1-flash-1017,One in a Krillion,100,9,0.025714285714285714,350,1
+deepseek/deepseek-v4.1-flash-1017,Deep Cut,85,259,0.74,350,40
+deepseek/deepseek-v4.1-flash-1017,Rare,60,61,0.1742857142857143,350,17
+deepseek/deepseek-v4.1-flash-1017,Schooler,30,4,0.011428571428571429,350,2
+deepseek/deepseek-v4.1-flash-1017,Too Clever,15,0,0.0,350,0
+deepseek/deepseek-v4.1-flash-1017,Plankton,10,1,0.002857142857142857,350,1
+deepseek/deepseek-v4.1-flash-1017,Nothing Landed,0,16,0.045714285714285714,350,0
+deepseek/deepseek-v4.1-flash-1017,Blank,0,0,0.0,350,0
+deepseek/deepseek-v4.1-flash-1214,One in a Krillion,100,6,0.017142857142857144,350,0
+deepseek/deepseek-v4.1-flash-1214,Deep Cut,85,274,0.7828571428571428,350,39
+deepseek/deepseek-v4.1-flash-1214,Rare,60,44,0.12571428571428572,350,15
+deepseek/deepseek-v4.1-flash-1214,Schooler,30,2,0.005714285714285714,350,1
+deepseek/deepseek-v4.1-flash-1214,Too Clever,15,0,0.0,350,0
+deepseek/deepseek-v4.1-flash-1214,Plankton,10,0,0.0,350,0
+deepseek/deepseek-v4.1-flash-1214,Nothing Landed,0,24,0.06857142857142857,350,0
+deepseek/deepseek-v4.1-flash-1214,Blank,0,0,0.0,350,0
+zai/glm-5.4,One in a Krillion,100,8,0.022857142857142857,350,0
+zai/glm-5.4,Deep Cut,85,249,0.7114285714285714,350,32
+zai/glm-5.4,Rare,60,58,0.1657142857142857,350,17
+zai/glm-5.4,Schooler,30,4,0.011428571428571429,350,3
+zai/glm-5.4,Too Clever,15,0,0.0,350,0
+zai/glm-5.4,Plankton,10,1,0.002857142857142857,350,1
+zai/glm-5.4,Nothing Landed,0,30,0.08571428571428572,350,0
+zai/glm-5.4,Blank,0,0,0.0,350,0
+zai/glm-5.3,One in a Krillion,100,5,0.014285714285714285,350,1
+zai/glm-5.3,Deep Cut,85,238,0.68,350,48
+zai/glm-5.3,Rare,60,58,0.1657142857142857,350,16
+zai/glm-5.3,Schooler,30,7,0.02,350,5
+zai/glm-5.3,Too Clever,15,0,0.0,350,0
+zai/glm-5.3,Plankton,10,2,0.005714285714285714,350,1
+zai/glm-5.3,Nothing Landed,0,37,0.10571428571428572,350,0
+zai/glm-5.3,Blank,0,3,0.008571428571428572,350,0
+zai/glm-5.3-flash,One in a Krillion,100,6,0.017142857142857144,350,1
+zai/glm-5.3-flash,Deep Cut,85,195,0.5571428571428572,350,27
+zai/glm-5.3-flash,Rare,60,77,0.22,350,9
+zai/glm-5.3-flash,Schooler,30,6,0.017142857142857144,350,4
+zai/glm-5.3-flash,Too Clever,15,0,0.0,350,0
+zai/glm-5.3-flash,Plankton,10,2,0.005714285714285714,350,2
+zai/glm-5.3-flash,Nothing Landed,0,54,0.15428571428571428,350,0
+zai/glm-5.3-flash,Blank,0,10,0.02857142857142857,350,0
+alibaba/qwen4-max,One in a Krillion,100,17,0.04857142857142857,350,4
+alibaba/qwen4-max,Deep Cut,85,293,0.8371428571428572,350,39
+alibaba/qwen4-max,Rare,60,26,0.07428571428571429,350,6
+alibaba/qwen4-max,Schooler,30,1,0.002857142857142857,350,1
+alibaba/qwen4-max,Too Clever,15,0,0.0,350,0
+alibaba/qwen4-max,Plankton,10,0,0.0,350,0
+alibaba/qwen4-max,Nothing Landed,0,13,0.037142857142857144,350,0
+alibaba/qwen4-max,Blank,0,0,0.0,350,0
+alibaba/qwen4-35b-a3b,One in a Krillion,100,7,0.02,350,1
+alibaba/qwen4-35b-a3b,Deep Cut,85,199,0.5685714285714286,350,36
+alibaba/qwen4-35b-a3b,Rare,60,68,0.19428571428571428,350,21
+alibaba/qwen4-35b-a3b,Schooler,30,6,0.017142857142857144,350,4
+alibaba/qwen4-35b-a3b,Too Clever,15,0,0.0,350,0
+alibaba/qwen4-35b-a3b,Plankton,10,2,0.005714285714285714,350,2
+alibaba/qwen4-35b-a3b,Nothing Landed,0,68,0.19428571428571428,350,0
+alibaba/qwen4-35b-a3b,Blank,0,0,0.0,350,0
+alibaba/qwen3.8-omni-flash,One in a Krillion,100,4,0.011428571428571429,350,0
+alibaba/qwen3.8-omni-flash,Deep Cut,85,197,0.5628571428571428,350,44
+alibaba/qwen3.8-omni-flash,Rare,60,65,0.18571428571428572,350,11
+alibaba/qwen3.8-omni-flash,Schooler,30,2,0.005714285714285714,350,2
+alibaba/qwen3.8-omni-flash,Too Clever,15,0,0.0,350,0
+alibaba/qwen3.8-omni-flash,Plankton,10,1,0.002857142857142857,350,1
+alibaba/qwen3.8-omni-flash,Nothing Landed,0,81,0.23142857142857143,350,0
+alibaba/qwen3.8-omni-flash,Blank,0,0,0.0,350,0
+alibaba/qwen3.8-flash,One in a Krillion,100,6,0.017142857142857144,350,1
+alibaba/qwen3.8-flash,Deep Cut,85,208,0.5942857142857143,350,41
+alibaba/qwen3.8-flash,Rare,60,49,0.14,350,12
+alibaba/qwen3.8-flash,Schooler,30,5,0.014285714285714285,350,4
+alibaba/qwen3.8-flash,Too Clever,15,0,0.0,350,0
+alibaba/qwen3.8-flash,Plankton,10,3,0.008571428571428572,350,3
+alibaba/qwen3.8-flash,Nothing Landed,0,78,0.22285714285714286,350,0
+alibaba/qwen3.8-flash,Blank,0,1,0.002857142857142857,350,0
+alibaba/qwen3.7-plus,One in a Krillion,100,5,0.014285714285714285,350,2
+alibaba/qwen3.7-plus,Deep Cut,85,220,0.6285714285714286,350,48
+alibaba/qwen3.7-plus,Rare,60,80,0.22857142857142856,350,20
+alibaba/qwen3.7-plus,Schooler,30,3,0.008571428571428572,350,1
+alibaba/qwen3.7-plus,Too Clever,15,0,0.0,350,0
+alibaba/qwen3.7-plus,Plankton,10,4,0.011428571428571429,350,2
+alibaba/qwen3.7-plus,Nothing Landed,0,37,0.10571428571428572,350,0
+alibaba/qwen3.7-plus,Blank,0,1,0.002857142857142857,350,0
+moonshotai/kimi-k3.1-pro,One in a Krillion,100,4,0.011428571428571429,350,2
+moonshotai/kimi-k3.1-pro,Deep Cut,85,265,0.7571428571428571,350,40
+moonshotai/kimi-k3.1-pro,Rare,60,47,0.13428571428571429,350,11
+moonshotai/kimi-k3.1-pro,Schooler,30,3,0.008571428571428572,350,2
+moonshotai/kimi-k3.1-pro,Too Clever,15,0,0.0,350,0
+moonshotai/kimi-k3.1-pro,Plankton,10,0,0.0,350,0
+moonshotai/kimi-k3.1-pro,Nothing Landed,0,31,0.08857142857142856,350,0
+moonshotai/kimi-k3.1-pro,Blank,0,0,0.0,350,0

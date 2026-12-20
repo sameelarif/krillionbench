@@ -1,0 +1,13 @@
+# Only the release files are tracked. Add new paths deliberately.
+*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/LICENSE
+!/verify.py
+!/dashboard.py
+!/data/
+!/data/leaderboard.csv
+!/data/game_scores.csv
+!/data/rarity.csv
+!/data/pairwise.csv

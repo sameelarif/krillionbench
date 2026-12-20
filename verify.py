@@ -1,0 +1,115 @@
+"""Recompute the published statistics from daily game totals, offline."""
+import csv
+import random
+from collections import Counter, defaultdict
+from itertools import combinations
+from pathlib import Path
+
+DATA = Path(__file__).resolve().parent / "data"
+DAYS = [f"daily-{day}" for day in range(105, 155)]
+N = len(DAYS)
+TIERS = {"One in a Krillion": 100, "Deep Cut": 85, "Rare": 60, "Schooler": 30,
+         "Too Clever": 15, "Plankton": 10, "Nothing Landed": 0, "Blank": 0}
+
+
+def rows(name):
+    with (DATA / name).open(encoding="utf-8", newline="") as stream:
+        return list(csv.DictReader(stream))
+
+
+def check(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def draws():
+    # Paired models share the same day indices in each replicate.
+    rng = random.Random(42137)
+    return [rng.choices(range(N), k=N) for _ in range(5000)]
+
+
+def interval(values, samples):
+    sums = sorted(sum(map(values.__getitem__, indices)) for indices in samples)
+    tail = len(sums) // 40
+    return sums[tail] / N, sums[-tail - 1] / N
+
+
+def sign_flip(diffs):
+    """Count every sign assignment by its sum, including ties."""
+    counts = {0: 1}
+    for delta in diffs:
+        updated = defaultdict(int)
+        for total, count in counts.items():
+            updated[total + delta] += count
+            updated[total - delta] += count
+        counts = updated
+    cutoff = abs(sum(diffs))
+    extreme = sum(count for total, count in counts.items() if abs(total) >= cutoff)
+    return extreme / (2 ** len(diffs))
+
+
+def compare(row, **expected):
+    for column, value in expected.items():
+        check(float(row[column]) == value, f"{row.get('model', row.get('a'))} "
+              f"{column} was {row[column]}, expected {value}")
+
+
+def verify():
+    games = rows("game_scores.csv")
+    scores = {r["model"]: [int(r[d]) for d in DAYS] for r in games}
+    check(len(scores) == len(games) == 38, "Expected 38 unique models")
+    check(all(0 <= s <= 700 for v in scores.values() for s in v), "Score out of range")
+    for r in games:
+        compare(r, games=N, mean_700=sum(scores[r["model"]]) / N)
+
+    samples = draws()
+    order = sorted(scores, key=lambda m: (-sum(scores[m]), m))
+    board = rows("leaderboard.csv")
+    check([r["model"] for r in board] == order, "Leaderboard order mismatch")
+    totals = [sum(scores[m]) for m in order]
+    by_model = {r["model"]: r for r in games}
+    for row in board:
+        model = row["model"]
+        game = by_model[model]
+        values = scores[model]
+        low, high = interval(values, samples)
+        compare(row, rank=totals.index(sum(values)) + 1, rounds=N, unique_rounds=N,
+                live=N, score=sum(values) / N, ci_low=low, ci_high=high,
+                seconds=float(game["seconds_per_game"]), cost=float(game["usd_per_game"]),
+                elapsed_seconds=float(game["game_elapsed_seconds"]),
+                cost_unreported_count=int(game["cost_unreported_count"]))
+
+    bins = defaultdict(list)
+    for r in rows("rarity.csv"):
+        bins[r["model"]].append(r)
+        compare(r, points=TIERS[r["rarity"]], slots=N * 7, share=int(r["count"]) / (N * 7))
+    check(set(bins) == set(scores), "Rarity roster mismatch")
+    for row in board:
+        model = row["model"]
+        tiers = bins[model]
+        check(Counter(r["rarity"] for r in tiers) == Counter(TIERS.keys()), model)
+        check(sum(int(r["count"]) for r in tiers) == N * 7, model)
+        check(sum(int(r["count"]) * int(r["points"]) for r in tiers) == sum(scores[model]), model)
+        compare(row, corrections=sum(int(r["corrections"]) for r in tiers))
+
+    pairs = rows("pairwise.csv")
+    keys = {(r["a"], r["b"]) for r in pairs}
+    check(len(pairs) == len(keys) and keys == set(combinations(sorted(scores), 2)),
+          "Missing or duplicate model pairs")
+    for row in pairs:
+        diffs = [a - b for a, b in zip(scores[row["a"]], scores[row["b"]])]
+        low, high = interval(diffs, samples)
+        compare(row, n=N, boards=N, diff=sum(diffs) / N, ci_low=low, ci_high=high,
+                wins_a=sum(d > 0 for d in diffs), wins_b=sum(d < 0 for d in diffs),
+                ties=diffs.count(0), p=sign_flip(diffs))
+
+    # Holm step-down correction across the full family of comparisons.
+    adjusted = 0
+    for i, row in enumerate(sorted(pairs, key=lambda r: float(r["p"]))):
+        adjusted = max(adjusted, min(1, (len(pairs) - i) * float(row["p"])))
+        compare(row, p_adjusted=adjusted)
+    print(f"Verified {len(scores)} models, {N * len(scores):,} games and {len(pairs)} pairs.")
+
+
+if __name__ == "__main__":
+    verify()
