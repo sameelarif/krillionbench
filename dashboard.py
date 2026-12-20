@@ -92,9 +92,19 @@ footer{font-size:13px;margin-top:26px}
 </style>
 <header><div class="kicker">38 players / 50 dives / 1,900 games</div>
 <h1>KrillionBench</h1>
-<p>Rarer answers earn more points. Expand a model to see its daily scores and answer distribution.</p></header>
+<p>Compare how well LLMs find rare answers and how well decision models predict their rarity.</p></header>
 <main>
-<div class="kd-bar" id="kd-game-bar"><h2>Leaderboard</h2></div>
+<div class="kd-context">
+ <div class="kd-game-controls"><h2>Leaderboard</h2></div>
+ <!--kd-controls-->
+</div>
+<div class="kd-bar" id="kd-game-bar">
+ <div class="kd-legend">
+  <div class="kd-game-controls kd-muted">Mean final score out of 700. Expand any model for daily scores and rarity counts.</div>
+  <!--kd-caption-->
+ </div>
+ <!--kd-tabs-->
+</div>
 <div class="row labels"><span>#</span><span>Model</span><span>Mean score</span>
 <span>/ 700</span><span>API</span><span>USD</span></div>
 <!-- models -->
@@ -114,7 +124,7 @@ def render():
     summary = Path(__file__).resolve().parent / "data/decisions.json"
     if summary.is_file():
         from decision_view import attach
-        page = attach(page, summary, '<div class="kd-bar"', '</main>')
+        page = attach(page, summary, '<div class="row labels">', '</main>')
     return page
 
 

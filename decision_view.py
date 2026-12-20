@@ -7,11 +7,24 @@ STYLES = """
 #kb-tabs a[aria-current]{color:#76ebff;background:#1b405b;box-shadow:inset 0 0 0 1px #396782}
 #kb-tabs a:hover{color:white}
 #kb-tabs a:focus-visible{outline:2px solid #ffd166}
-.kd-bar{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:12px;margin:0 0 14px}
+.kd-context,.kd-legend{display:grid;grid-template-columns:minmax(0,1fr)}
+.kd-context>*,.kd-legend>*{grid-area:1/1;min-width:0}
+.kd-context{align-items:start}
+.kd-legend{align-items:center}
+.kd-bar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px;margin:0 0 14px}
 .kd-bar #score-bands:not([hidden]){padding-bottom:0}
-#kb-decision{padding-top:22px}
+html:not([data-decisions]) .kd-judge-controls,html[data-decisions] .kd-game-controls{visibility:hidden;pointer-events:none}
+html{scrollbar-gutter:stable}
+#kd-sort{font:500 13px system-ui;background:#142843;color:#dcedff;border:1px solid #304867;padding:7px 11px;border-radius:6px;cursor:pointer}
+#kd-export{color:#4de3ff;text-decoration:underline;cursor:pointer;background:none;border:0;font:inherit}
+.kd-judge-controls a{color:#4de3ff}
+.kd-judge-controls .kd-head{min-height:36px}
+.kd-legend .kd-muted{font:13px/1.5 system-ui}
 @media(max-width:700px){
- .kd-bar #score-bands{width:100%}
+ .kd-bar{grid-template-columns:minmax(0,1fr);gap:10px}
+ .kd-judge-controls .kd-head{gap:6px}
+ .kd-judge-controls .kd-controls{gap:12px;margin:14px 0}
+ .kd-legend .kd-muted{max-width:36ch}
  #kb-tabs{width:100%;box-sizing:border-box}
  #kb-tabs a{flex:1;text-align:center;padding:6px 2px}
 }
@@ -19,7 +32,6 @@ STYLES = """
 #kb-decision [hidden],#kb-game[hidden],#kb-decision[hidden]{display:none}
 .kd-head,.kd-controls{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .kd-head h2{margin:0}
-.kd-head select,.kd-controls button{background:#142843;color:#dcedff;border:1px solid #304867;padding:7px 11px;border-radius:6px;font:500 13px system-ui;cursor:pointer}
 .kd-controls{font-size:13px;color:#a9bddc;margin:10px 0 16px}
 .kd-grid{display:grid;grid-template-columns:32px minmax(190px,1fr) minmax(130px,1fr) 85px 89px 84px 20px;text-align:right;gap:14px;align-items:center;padding:13px 16px}
 .kd-grid>:nth-child(-n+2){text-align:left}
@@ -46,8 +58,6 @@ STYLES = """
 .kd-info p{margin:10px 0 0;overflow-wrap:anywhere}
 #kd-method{margin:28px 0}
 #kd-method p{margin:8px 0;max-width:92ch}
-#kd-callout{border-left:3px solid #ffd166;padding:10px 15px;background:#13243b;margin-bottom:24px;color:#cfddf4}
-.kd-tag{display:none}
 @media(max-width:940px){
  .kd-grid{grid-template-columns:25px minmax(155px,1fr) 78px 75px 73px 74px 16px;gap:8px;padding:12px 9px}
  .kd-grid .kd-line{display:none}.kd-grid .kd-rate{justify-content:end}
@@ -65,13 +75,14 @@ STYLES = """
 }
 """
 
-HTML = """
+TABS = """
 <div id="kb-tabs" role="group" aria-label="Model type">
  <a href="#games" id="kd-games">LLM</a>
  <a href="#decisions" id="kd-tab">Decision model</a>
 </div>
-<div id="kb-decision" hidden>
- <div id="kd-callout"></div>
+"""
+CONTROLS = """
+<div class="kd-judge-controls">
  <div class="kd-head"><h2>Rarity prediction</h2>
   <select id="kd-sort" aria-label="Sort decision models">
    <option value="macro_f1">Macro F1 · highest</option>
@@ -80,13 +91,17 @@ HTML = """
    <option value="usd">Cost · lowest</option>
   </select>
  </div>
- <div class="kd-controls"><span>Expand a row for tier counts and recall. Rank uses macro F1.</span>
-  <button type="button" id="kd-export">Decision results ↓</button></div>
- <div class="kd-bar" id="kd-decision-bar"><span class="kd-muted">Macro F1 gives each observed rarity tier equal weight. <a href="#kd-method">How it works</a></span></div>
+ <div class="kd-controls"><span id="kd-callout"></span><button type="button" id="kd-export">Decision results ↓</button></div>
+</div>
+"""
+CAPTION = """<div class="kd-judge-controls kd-muted">Macro F1 weights all six observed tiers equally. <a href="#kd-method">How it works</a></div>"""
+HTML = """
+<div id="kb-decision" hidden>
  <div class="kd-grid kd-labels"><div>#</div><div>Model</div><div>Macro F1</div><div>Accuracy</div><div>Pt error</div><div>Cost</div><div></div></div>
  <div id="kd-list"></div>
  <div id="kd-method">
   <h2>Reading the predictions</h2>
+  <p id="kd-baseline"></p>
   <p>Each model predicted tiers for the same 13,300 slots across 350 prompts. A request grouped 38 shuffled candidates for one prompt, each as a separate question. Raven accepted up to ten at a time. The input hid the source model, final answer corrections, points and tier. No tools or search were requested. Parallel Decisions Fast was excluded because it uses live web evidence.</p>
   <p>The main metrics cover 13,015 submitted answers, including 1,869 corrected by Krillion. Each original answer is judged against the final tier awarded. The expanded view includes accuracy with the 285 blank slots and shows tier counts across all slots.</p>
   <p>Precision asks how often the model was right when it predicted a tier. Recall asks how many actual examples of that tier it found. F1 is their harmonic mean. Macro F1 averages the six observed nonblank tiers equally, so rare tiers matter as much as Deep Cut. Predicting an unobserved tier still counts as a miss. Accuracy is the exact tier match rate. Point error is the mean absolute difference on the 0–100 scale.</p>
@@ -105,8 +120,9 @@ const colors=['#7389aa','#9bacc7','#86baff','#47dfa5','#4de3ff','#ff6578','#bf8a
 const complete=d.models.filter(m=>m.rank);
 const note=el('kd-callout');
 note.textContent=complete.length===d.models.length
- ? d.models.length+' endpoints · '+fmt(d.n_predictions)+' predictions · $'+d.cost.toFixed(2)+' total. Always guessing Deep Cut gets '+pct(d.baseline.accuracy)+' accuracy and '+pct(d.baseline.macro_f1)+' macro F1.'
- : fmt(d.n_predictions)+' of '+fmt(d.models.length*d.slots)+' predictions received. Only complete endpoints are ranked.';
+ ? d.models.length+' endpoints · '+fmt(d.n_predictions)+' predictions · $'+d.cost.toFixed(2)+' total'
+ : fmt(d.n_predictions)+' of '+fmt(d.models.length*d.slots)+' predictions received.';
+el('kd-baseline').textContent='Always guessing Deep Cut gets '+pct(d.baseline.accuracy)+' accuracy and '+pct(d.baseline.macro_f1)+' macro F1.';
 const names={'typesafe-ai':'TypeSafe AI','nace-ai':'Nace AI','openai':'OpenAI','subquadratic':'Subquadratic','convaiinnovations':'Convai','heygen':'HeyGen','scaledown':'ScaleDown','langchain':'LangChain'};
 function detail(m){
  if(!m.rank)return '<div class="kd-info">'+fmt(m.n)+' of '+fmt(d.slots)+' predictions</div>';
@@ -143,24 +159,34 @@ el('kd-export').onclick=()=>{
  a.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:'application/json'}));a.click();
  setTimeout(()=>URL.revokeObjectURL(a.href),1500);
 };
-const intro=document.querySelector('header p'),original=intro.textContent;
+const intro=el('introduction');
+if(intro)intro.textContent='38 LLMs · 29 decision models · 50 Daily Dives. LLMs try to find rare answers. Decision models predict the rarity Krillion awarded each answer. Both tracks use the same 350 prompts without tools or search.';
 const method=document.querySelector('a[href="#methods"]');
+const saveGame=el('save')?.onclick;
 function switchTrack(){
  const active=location.hash==='#decisions'||location.hash==='#kd-method';
- const tabs=el('kb-tabs'), host=el(active?'kd-decision-bar':'kd-game-bar');
- const focused=tabs.contains(document.activeElement);
- if(tabs.parentNode!==host)host.append(tabs);
+ document.documentElement.toggleAttribute('data-decisions',active);
  el('kb-decision').hidden=!active; el('kb-game').hidden=active;
- if(focused)el(active?'kd-tab':'kd-games').focus({preventScroll:true});
  for(const [id,yes] of [['kd-tab',active],['kd-games',!active]]){
   if(yes)el(id).setAttribute('aria-current','page');else el(id).removeAttribute('aria-current');
  }
- intro.textContent=active?'Can decision models predict the rarity Krillion awarded each answer?':original;
  if(el('game-footer'))el('game-footer').hidden=active;
  if(method)method.href=active?'#kd-method':'#methods';
- if(el('save'))el('save').style.display=active?'none':'';
+ if(el('save')){
+   const save=el('save');
+   save.lastChild.textContent=active?'Decision JSON':'Results JSON';
+   save.onclick=active?()=>el('kd-export').click():saveGame;
+ }
  if(active&&!el('kd-list').children.length)renderDecision();
 }
+el('kb-tabs').addEventListener('click',event=>{
+ const link=event.target.closest('a');
+ if(!link||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+ event.preventDefault();
+ if(location.hash!==link.hash)history.pushState(null,'',link.hash);
+ switchTrack();
+});
+window.addEventListener('popstate',switchTrack);
 window.addEventListener('hashchange',switchTrack);
 switchTrack();
 })();
@@ -172,6 +198,9 @@ def attach(page, source, start, end):
     """Add the tabs after existing dashboard setup, preserving its original data export."""
     if not source.exists():
         return page
+    page = (page.replace('<!--kd-tabs-->', TABS.strip())
+            .replace('<!--kd-controls-->', CONTROLS.strip())
+            .replace('<!--kd-caption-->', CAPTION))
     before, middle = page.split(start, 1)
     game, after = middle.split(end, 1)
     page = before + HTML.lstrip() + '<div id="kb-game">' + start + game + '</div>' + end + after
