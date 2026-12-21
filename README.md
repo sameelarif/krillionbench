@@ -1,6 +1,6 @@
 # KrillionBench
 
-**38 models · 50 shared Daily Dives · 1,900 games**
+**38 LLMs · 5 decision models · 50 shared Daily Dives · 2,150 games**
 
 How well can language models find answers that are both valid and unusual? In [Krillion](https://krillion.io/), rarer answers earn more points. Each model played the same 50 daily games with seven questions per game. The leaderboard ranks models by their average final game score out of 700.
 
@@ -8,7 +8,23 @@ How well can language models find answers that are both valid and unusual? In [K
 
 [Leaderboard](data/leaderboard.csv) · [Daily scores](data/game_scores.csv) · [Answer rarity](data/rarity.csv) · [Paired comparisons](data/pairwise.csv)
 
-## Predicting rarity
+## Choosing answers
+
+Five decision models played the same 50 dives by choosing from shuffled lists of answers. They saw no scores or original ordering and had no tools or web search. Each model predicted a rarity tier for each candidate. The runner submitted the first answer with the highest predicted point value to Krillion. This measures selection from a list, a different task from generating an answer.
+
+| Rank | Model | Mean / 700 | Macro F1 | Model cost |
+| ---: | --- | ---: | ---: | ---: |
+| 1 | Perplexity Decider V1.2 27B | 592.70 | 21.65% | $9.24 |
+| 2 | Drex Max v2 | 588.60 | 23.13% | $18.49 |
+| 3 | SubQ Snap 1.3 | 588.50 | 16.99% | $0.00 |
+| 4 | Jev 1.16.0 | 587.30 | 15.67% | $13.60 |
+| 5 | Liquid d1.3 Ultra | 585.80 | 14.40% | $15.43 |
+
+[Decision game scores](data/selection_games.csv) · [Five-model results](data/selection.csv)
+
+These rankings use the mean final game score. Macro F1 measures rarity prediction across the full candidate lists. The common shuffle broke ties for 1,659 of 1,750 selections. Requests contained up to 38 candidates, or up to 114 for SubQ after service errors. The 24 games affected by an outage were played again with identical picks. Each first completed replacement counted. Model cost covers all 50 dives and excludes browser time.
+
+## Original rarity prediction study
 
 The [decision leaderboard](data/decisions.csv) ranks 29 endpoints on how well they predicted the tiers awarded by Krillion. **Gemini Decision 2** led with **38.75% macro F1**. Drex Max v2 had the highest exact accuracy at 62.42%.
 
@@ -25,9 +41,9 @@ python3 dashboard.py
 python3 verify.py
 ```
 
-Open the generated `leaderboard.html` and expand a model for its 50 daily scores and rarity counts. Select **Decision model** to explore predictions and recall by tier. The verifier recomputes the rankings, intervals and paired tests from the daily scores. It also checks that each model’s rarity counts reproduce its total points across all 50 games. Verifying individual submissions would require the original game records.
+Open the generated `leaderboard.html` and expand a model for its 50 daily scores and rarity counts. Select **Decision model** for the five-model scores and expand a row for recall by tier. The original 29-endpoint study is available below the table. The verifier recomputes the rankings, intervals and paired tests from the daily scores. It also checks that each model’s rarity counts reproduce its total points across all 50 games. Verifying individual submissions would require the original game records.
 
-## Results
+## LLM results
 
 API time sums the durations of the seven retained responses per game, including recorded transport waits. It can differ from elapsed time when calls overlap. USD per game covers model usage for those responses. A ≥ marks a lower bound because some usage went unreported. Browser costs are excluded.
 
@@ -88,7 +104,9 @@ API time sums the durations of the seven retained responses per game, including 
 | [rarity.csv](data/rarity.csv) | 304 | Eight tiers per model. Shares include all 350 slots, including blanks. |
 | [pairwise.csv](data/pairwise.csv) | 703 | Matched score differences, wins, ties, intervals and raw and adjusted p-values. Positive differences favor model A. |
 | [decisions.csv](data/decisions.csv) | 29 | Macro F1, exact accuracy, point error, timings and cost per endpoint. |
-| [decisions.json](data/decisions.json) | 29 | Per-endpoint aggregate statistics and confusion matrices. Rows are actual tiers and columns are predicted tiers. |
+| [decisions.json](data/decisions.json) | 29 + 5 | Aggregate statistics and confusion matrices for both decision studies. Rows are actual tiers and columns are predicted tiers. |
+| [selection.csv](data/selection.csv) | 5 | Game leaderboard, tier prediction metrics, timings and cost. |
+| [selection_games.csv](data/selection_games.csv) | 250 | One final score per model and day. |
 
 Each game score interval uses 5,000 bootstrap samples of whole days with seed 42137. Pairwise comparisons use daily differences, exact two-sided sign-flip tests and Holm adjustment across all 703 comparisons. **398 pairs** met the adjusted 5% threshold. The intervals are unadjusted. Related topics across days may make the intervals too narrow.
 

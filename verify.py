@@ -151,6 +151,49 @@ def verify_decisions():
     print(f"Verified {len(table)} decision endpoints and {sum(counts) * len(table):,} predictions.")
 
 
+def verify_selection():
+    """Verify the full-list study using only daily totals and aggregate tier counts."""
+    data = json.loads((DATA / "decisions.json").read_text())["selection"]
+    games = rows("selection_games.csv")
+    table = rows("selection.csv")
+    labels = data["labels"]
+    check(data["points"] == [TIERS[t] for t in labels], "Tier point mismatch")
+    check(len(table) == len(data["models"]) == 5, "Unexpected selection roster")
+    ids = [r["model"] for r in table]
+    check(len(set(ids)) == 5 and len(games) == 250, "Unexpected score count")
+    totals = {(r["model"], int(r["day"])): int(r["score"]) for r in games}
+    check(set(totals) == {(m, day) for m in ids for day in range(105, 155)},
+          "Missing or duplicate score")
+    check(all(0 <= score <= 700 for score in totals.values()), "Invalid final score")
+    sums = {m: sum(totals[m, d] for d in range(105, 155)) for m in ids}
+    means = {m: sums[m] / N for m in ids}
+    check(ids == sorted(ids, key=lambda m: (-means[m], m)), "Selection order mismatch")
+    counts = data["support"]
+    n = sum(counts)
+    check(n == data["slots"] == 3199333 and n * 5 == data["n_predictions"],
+          "Incorrect full-list coverage")
+    for row, model in zip(table, data["models"]):
+        m = row["model"]
+        check(m == model["model"] and row["name"] == model["name"], "Endpoint mismatch")
+        matrix = model["matrix"]
+        check([sum(r) for r in matrix] == counts and
+              all(len(r) == len(labels) and all(type(v) is int and v >= 0 for v in r)
+                  for r in matrix), "Invalid prediction counts")
+        predicted = list(map(sum, zip(*matrix)))
+        f1 = [2 * matrix[i][i] / (c + predicted[i]) for i, c in enumerate(counts) if c]
+        hits = sum(matrix[i][i] for i in range(len(counts)))
+        awards = model["awards"]
+        check(len(awards) == len(labels) and sum(awards) == 350 and
+              sum(x * pts for x, pts in zip(awards, data["points"])) == sums[m],
+              "Award totals do not match game scores")
+        for item in (row, model):
+            compare(item, score=means[m], games=N, perfect_answers=awards[-1],
+                    rank=1 + sum(v > means[m] for v in means.values()),
+                    accuracy=hits / n, macro_f1=sum(f1) / len(f1))
+    print(f"Verified 250 selection games and {n * len(ids):,} full-list predictions.")
+
+
 if __name__ == "__main__":
     verify()
     verify_decisions()
+    verify_selection()

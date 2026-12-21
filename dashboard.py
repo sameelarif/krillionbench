@@ -90,9 +90,9 @@ footer{font-size:13px;margin-top:26px}
  summary.row span:nth-last-child(2)::before{content:'API ';font-size:10px;color:#adbed5}
 }
 </style>
-<header><div class="kicker">38 players / 50 dives / 1,900 games</div>
+<header><div class="kicker">38 LLMs / 5 selectors / 50 dives</div>
 <h1>KrillionBench</h1>
-<p>Compare how well LLMs find rare answers and how well decision models predict their rarity.</p></header>
+<p>LLMs generated their own answers. Decision models chose from shuffled lists with scores hidden. Both groups played the same 50 dives without tools or search.</p></header>
 <main>
 <div class="kd-context">
  <div class="kd-game-controls"><h2>Leaderboard</h2></div>
