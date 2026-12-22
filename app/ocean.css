@@ -22,8 +22,9 @@ body::after {
 main {max-width:1280px}
 header {padding:25px 0 26px; gap:0; min-height:228px; overflow:visible; border-bottom:1px solid var(--rule)}
 header>div {position:relative;z-index:1}
-.eyebrow {display:flex; align-items:center; gap:12px; font:600 11px/1.5 var(--mono);color:var(--teal);text-transform:uppercase;letter-spacing:.16em}
-.eyebrow::before {content:"";width:28px;height:13px;background:repeating-linear-gradient(90deg,var(--teal) 0 2px,transparent 2px 4px);clip-path:polygon(0 39%,14% 39%,14% 17%,28% 17%,28% 31%,41% 31%,41% 0,54% 0,54% 27%,70% 27%,70% 12%,85% 12%,85% 35%,100% 35%,100% 65%,85% 65%,85% 88%,70% 88%,70% 73%,54% 73%,54% 100%,41% 100%,41% 69%,28% 69%,28% 83%,14% 83%,14% 61%,0 61%);filter:drop-shadow(0 0 4px var(--teal))}
+.eyebrow {display:flex;align-items:center;gap:13px;font:600 13px/1.4 var(--display);color:var(--ink);letter-spacing:-.01em}
+.eyebrow a {display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--teal);font:500 12px var(--mono);border-left:1px solid #355668;padding-left:13px}
+.eyebrow a:hover {color:white;text-decoration:underline}
 h1 {font:600 clamp(46px,6.2vw,76px)/1.1 var(--display);letter-spacing:-.072em;text-shadow:none;text-transform:none;margin:13px 0 14px;color:#f5fafb}
 h1 i {font-style:normal; color:#94e4ed}
 header p {font-size:15px;line-height:1.55;max-width:555px;color:#acbfcb;letter-spacing:-.012em}
@@ -108,7 +109,8 @@ dialog::backdrop {background:#01080ec9;backdrop-filter:blur(6px)}
 }
 @media(max-width:700px) {
   header {min-height:0;padding:26px 0 22px}
-  .eyebrow {font-size:10px;gap:7px;letter-spacing:.1em}
+  .eyebrow {font-size:12px;gap:9px}
+  .eyebrow a {padding-left:9px;font-size:11px}
   h1 {font-size:clamp(32px,8.8vw,52px);margin:13px 0}
   header p {font-size:13px;line-height:1.55;max-width:none;margin:0}
   .hero-art {position:absolute;width:32%;right:0;top:12px;margin:0}
@@ -130,7 +132,8 @@ dialog::backdrop {background:#01080ec9;backdrop-filter:blur(6px)}
   #board .model small {font-size:10px}
   #board .rank-change {margin-left:4px}
   #board .champion {width:28px}
-  .eyebrow {font-size:9px}
+  .eyebrow {font-size:11px;gap:6px}
+  .eyebrow a {padding-left:6px;gap:4px}
 }
 @media(prefers-reduced-motion:no-preference){
   @keyframes appear {from{opacity:.25}to{opacity:1}}

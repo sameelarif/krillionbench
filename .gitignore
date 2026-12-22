@@ -57,3 +57,4 @@
 !/public/swarm.svg
 !/public/fonts/inter-latin-*-normal.woff2
 !/public/fonts/Inter-LICENSE
+!/data/run_scores.csv

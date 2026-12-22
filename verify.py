@@ -55,6 +55,33 @@ def compare(row, **expected):
               f"{column} was {row[column]}, expected {value}")
 
 
+def verify_runs(scores, bins):
+    """Validate the seven numeric awards in each LLM game without any answer text."""
+    columns = ["model", "day", "p1", "p2", "p3", "p4", "p5", "p6", "p7"]
+    allowed = {str(value) for value in TIERS.values()}
+    totals = {(model, day.removeprefix("daily-")): value
+              for model, values in scores.items() for day, value in zip(DAYS, values)}
+    counts = defaultdict(Counter)
+    with (DATA / "run_scores.csv").open(encoding="utf-8", newline="") as stream:
+        records = csv.reader(stream, strict=True)
+        check(next(records, []) == columns, "Unexpected run score columns")
+        for record in records:
+            check(len(record) == len(columns), "Unexpected run score field count")
+            model, day, *awards = record
+            check((model, day) in totals, "Duplicate or unknown model and day")
+            check(all(value in allowed for value in awards), "Unexpected point value")
+            points = list(map(int, awards))
+            check(sum(points) == totals.pop((model, day)), "Daily score mismatch")
+            counts[model].update(points)
+    check(not totals and len(scores) * N == 1900, "Expected 1,900 unique games")
+    for model, tiers in bins.items():
+        expected = Counter()
+        for tier in tiers:
+            # Blank answers and invalid submissions both earn zero.
+            expected[int(tier["points"])] += int(tier["count"])
+        check(counts[model] == expected, "Award counts disagree with rarity counts")
+
+
 def verify():
     games = rows("game_scores.csv")
     scores = {r["model"]: [int(r[d]) for d in DAYS] for r in games}
@@ -93,6 +120,7 @@ def verify():
         check(sum(int(r["count"]) * int(r["points"]) for r in tiers) == sum(scores[model]), model)
         compare(row, corrections=sum(int(r["corrections"]) for r in tiers))
 
+    verify_runs(scores, bins)
     pairs = rows("pairwise.csv")
     keys = {(r["a"], r["b"]) for r in pairs}
     check(len(pairs) == len(keys) and keys == set(combinations(sorted(scores), 2)),

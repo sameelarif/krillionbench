@@ -1010,8 +1010,6 @@ html{scrollbar-gutter:stable}
 .kd-grid{display:grid;grid-template-columns:32px minmax(190px,1fr) minmax(130px,1fr) 85px 89px 84px 20px;text-align:right;gap:14px;align-items:center;padding:13px 16px}
 .kd-grid>:nth-child(-n+2){text-align:left}
 .kd-tag{display:none}
-#introduction.kd-intro{display:grid}
-.kd-intro>span{grid-area:1/1}
 .kd-grid strong{display:flex;align-items:center;gap:10px;min-width:0}
 .kd-grid strong>span{min-width:0}
 .kd-logo{width:34px;height:34px;object-fit:contain;flex:none;background:#fff;border-radius:7px;border:1px solid #344967}

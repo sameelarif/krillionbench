@@ -1,6 +1,7 @@
 import './style.css';
 import './heatmap.css';
 import "./ocean.css";
+import "./scorecard.css";
 
 export const metadata = {
   title: 'KrillionBench · Daily Dives #105–154',

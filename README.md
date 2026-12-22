@@ -34,7 +34,7 @@ Each endpoint made 13,300 predictions with no tools or search. Questions were gr
 
 ## Run the Next.js leaderboard
 
-The [live leaderboard](https://krillionbench-nine.vercel.app/) opens on the 38 LLMs. Select **Decision model** for the answer-selection study. Click a score, time or cost header to sort. Hover, tap or focus a heatmap square for the daily score. Use the arrow keys to move between squares.
+The [live leaderboard](https://krillionbench-nine.vercel.app/) opens on the 38 LLMs. Select **Decision model** for the answer-selection study. Click a score, time or cost header to sort. Hover or focus a heatmap square for the daily score. Select it to see the seven point awards and rank for that game. Use the arrow keys to move between squares.
 
 With Node.js 22 and npm installed, run these commands from the repository root.
 
@@ -119,6 +119,7 @@ API time sums the durations of the seven retained responses per game, including 
 | [decisions.csv](data/decisions.csv) | 29 | Macro F1, exact accuracy, point error, timings and cost per endpoint. |
 | [decisions.json](data/decisions.json) | 29 + 5 | Aggregate statistics and confusion matrices for both decision studies. Rows are actual tiers and columns are predicted tiers. |
 | [selection.csv](data/selection.csv) | 5 | Game leaderboard, tier prediction metrics, timings and cost. |
+| [run_scores.csv](data/run_scores.csv) | 1,900 | Seven point awards for each LLM and dive. |
 | [standings.csv](data/standings.csv) | 38 | Model display names and previous LLM scores and ranks, when available. |
 | [selection_games.csv](data/selection_games.csv) | 250 | One final score per model and day. |
 

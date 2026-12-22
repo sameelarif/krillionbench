@@ -22,7 +22,7 @@ function tile(score) {
 function bindHeatmap(grid, tip) {
   const guides = tip.previousElementSibling;
   const lines = guides.children;
-  let active, pointer;
+  let active, pointer, dismissed = false;
   function label(cell, enabled) {
     const row = cell.parentElement;
     row.classList.toggle("heat-row", enabled);
@@ -62,6 +62,9 @@ function bindHeatmap(grid, tip) {
     move(lines[2], left, top);
   }
   function show(event) {
+    if (event.pointerType === "touch") return;
+    if (dismissed && event.type !== "pointermove") return;
+    dismissed = false;
     if (event.pointerType === "mouse") pointer = [event.clientX, event.clientY];
     else if (event.type === "focusin" || event.pointerType === "touch") pointer = null;
     const cell = event.target.closest("td");
@@ -74,7 +77,11 @@ function bindHeatmap(grid, tip) {
     place(cell, slide);
   }
   function key(event) {
-    if (event.key === "Escape") return clear();
+    if (event.key === "Escape") {
+      dismissed = true;
+      return clear();
+    }
+    dismissed = false;
     const cell = event.target.closest("td");
     if (!cell) return;
     const row = cell.parentElement;
@@ -101,7 +108,20 @@ function bindHeatmap(grid, tip) {
   }
   const controller = new AbortController();
   const options = { signal: controller.signal };
-  for (const type of ["pointerover", "pointermove", "click", "focusin"]) grid.addEventListener(type, show, options);
+  for (const type of ["pointerover", "pointermove", "focusin"]) grid.addEventListener(type, show, options);
+  grid.addEventListener("click", e => {
+    const button = e.target.closest("td")?.querySelector("button");
+    if (!button) return;
+    // Route gutter clicks through the native button, just like Enter or a tap.
+    if (!button.contains(e.target)) {
+      e.stopPropagation();
+      button.click();
+      return;
+    }
+    dismissed = true;
+    clear();
+    button.focus({ preventScroll: true });
+  }, { ...options, capture: true });
   grid.addEventListener("focusout", e => {
     if (!grid.contains(e.relatedTarget)) clear();
   }, options);
@@ -117,7 +137,7 @@ function bindHeatmap(grid, tip) {
   return () => { controller.abort(); clear(); };
 }
 
-export default function Heatmap({ rows }) {
+export default function Heatmap({ rows, onOpen }) {
   const [sort, setSort] = useState({ day: null, direction: -1 });
   const [jump, setJump] = useState("");
   const headers = useRef([]);
@@ -148,7 +168,7 @@ export default function Heatmap({ rows }) {
   return (
     <section id="chapters">
       <div className="row">
-        <h2>Daily Dive scores</h2>
+        <h2>LLM Daily Dive scores</h2>
         <div id="chapter-nav">
           <button id="reset-sort" disabled={sort.day === null}
             onClick={() => setSort({ day: null, direction: -1 })}>Sort by mean</button>
@@ -168,7 +188,7 @@ export default function Heatmap({ rows }) {
         <div><dt>600+ points</dt><dd>{high}<small>games</small></dd></div>
       </dl>
       <div className="row help">
-        <span>Hover or tap a square for its score. Select a date to sort.</span>
+        <span>Hover for scores. Select a square to open the run or a date to sort.</span>
         <span aria-label="Scores range from zero to seven hundred">0<i className="scale" />700</span>
       </div>
       <div className="scroll daily" id="chapter-grid" role="region" tabIndex={0} ref={grid}
@@ -196,7 +216,8 @@ export default function Heatmap({ rows }) {
                 <th scope="row" title={row.name}>{row.name}</th>
                 {row.days.map((score, i) => (
                   <td key={i}>
-                    <button type="button" tabIndex={!i && !j ? 0 : -1}
+                    <button type="button" tabIndex={!i && !j ? 0 : -1} aria-haspopup="dialog"
+                      onClick={() => onOpen(row.model, i)}
                       aria-label={[row.name, dives[i].date, "Dive #" + dives[i].number, score + " / 700"].join(" · ")}
                       style={tile(score)} />
                   </td>

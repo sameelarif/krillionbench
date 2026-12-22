@@ -12,15 +12,24 @@ function gameRows() {
   const daily = new Map(csv('game_scores').map(row => [row.model, row]));
   const names = new Map(csv('standings').map(row => [row.model, row]));
   const tiers = csv('rarity');
+  const runs = new Map(csv('run_scores').map(run => [
+    run.model + '/' + run.day, Array.from({length:7}, (_,i) => run['p' + (i+1)])
+  ]));
   return csv('leaderboard').map(row => {
     const {model, score} = row;
     const {display, previous_score, previous_rank} = names.get(model);
     const days = Array.from({length: 50}, (_, i) => daily.get(model)['daily-' + (105+i)]);
+    const points = days.map((day,i) => {
+      const awards = runs.get(model + '/' + (105+i));
+      if (!awards || awards.reduce((a,b) => a+b, 0) !== day)
+        throw Error('Invalid daily breakdown for ' + model);
+      return awards;
+    });
     const rarities = tiers.filter(t => t.model === model);
     const total = days.reduce((a,b) => a+b, 0);
     if (total / days.length !== score || rarities.reduce((a,b) => a+b.points*b.count, 0) !== total)
       throw Error('Inconsistent score for ' + model);
-    return {...row, name:display, days, rarities,
+    return {...row, name:display, days, points, rarities,
       previous_rank: previous_rank || null, previous_score: previous_score || null};
   });
 }

@@ -1,0 +1,23 @@
+dialog.run-card {
+  width:min(500px,94vw); padding:0; background:#09151e; border-color:#28414b;
+  box-shadow:0 18px 110px #0009;
+}
+.run-card article {padding:clamp(15px,4vw,26px)}
+.run-card select {font:600 12px var(--display);padding:7px 10px}
+.run-card .close-run {font-size:23px;color:var(--muted);line-height:32px;width:32px}
+.run-title {margin:25px 0 17px}
+.run-title h2 {font-size:clamp(20px,5.5vw,26px);margin:0 0 4px}
+.run-title div,.run-total small,.run-links {font:400 13px var(--display);color:var(--muted)}
+.run-total {display:flex;align-items:center;justify-content:space-between;gap:8px}
+.run-total b {font:600 34px var(--mono);letter-spacing:-.04em;color:var(--teal)}
+.run-total span {font:600 12px var(--display);color:#d0e3e8}
+.run-points {padding:0;margin:18px 0 14px;list-style:none;border-bottom:1px solid var(--rule)}
+.run-points li {display:grid;grid-template-columns:27% auto 40px;align-items:center;border-top:1px solid var(--rule);padding:12px 0;font-size:13px}
+.run-points li:hover {background:#ffffff06}
+.run-points span:first-child {color:var(--muted);font:400 12px var(--mono)}
+.run-points i {margin-right:9px;border-radius:3px}
+.run-points b {text-align:right;color:var(--tone);font:600 14px var(--mono)}
+.run-links a {text-decoration:none}
+.run-links button {width:36px;height:34px;border:1px solid var(--rule);margin-left:6px;border-radius:8px}
+.run-links button:disabled {opacity:.35;cursor:default}
+.run-card button:not(:disabled):hover {background:#19353f;color:var(--teal);border-radius:8px}

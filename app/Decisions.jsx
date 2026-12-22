@@ -17,7 +17,7 @@ export function DecisionControls({ study, games, sort, setSort }) {
   return (
     <div className="kd-judge-controls">
       <div className="kd-head">
-        <h2>{games ? 'Answer selection' : 'Rarity prediction'}</h2>
+        <h2>Leaderboard</h2>
         <select id="kd-sort" aria-label="Sort decision models" value={sort} onChange={e => setSort(e.target.value)}>
           {games && <option value="score">Score · highest</option>}
           <option value="macro_f1">Macro F1 · highest</option>
@@ -27,16 +27,16 @@ export function DecisionControls({ study, games, sort, setSort }) {
         </select>
       </div>
       <div className="kd-controls">
-        <span id="kd-callout">{study.models.length} endpoints · {fmt(study.n_predictions)} predictions · ${study.cost.toFixed(2)} total</span>
+        <span id="kd-callout">{games ? 'Answer selection' : 'Rarity prediction'} · {study.models.length} endpoints</span>
       </div>
     </div>
   );
 }
 
-export function DecisionCaption({ games }) {
+export function DecisionCaption() {
   return (
     <div className="kd-judge-controls kd-muted">
-      {games ? 'Mean final score across 50 dives.' : 'Macro F1 weights all six observed tiers equally.'}{' '}
+      Macro F1 weights all six observed tiers equally.{' '}
       <a href="#kd-method">How it works</a>
     </div>
   );
@@ -123,21 +123,16 @@ export function DecisionBoard({ study, games, setGames, sort }) {
         {sorted.map(m => <DecisionRow key={m.model} model={m} games={games} study={study} labels={labels} />)}
       </div>
       <div id="kd-method">
-        {games ? (
-          <div id="kd-selection-method">
-            <h2>Choosing an answer</h2>
-            <p>Models rated the same shuffled answer lists without seeing scores or using tools or search. Each batch held up to 38 candidates, or 114 for SubQ. Krillion scored the first answer tied for the highest predicted points.</p>
-            <p>The score averages 50 final game totals. LLMs generated their own answers, while decision models chose from lists.</p>
-          </div>
-        ) : (
+        {!games && (
           <div id="kd-legacy-method">
             <h2>Predicting rarity</h2>
             <p>Each endpoint predicted rarity for 13,300 answer slots across 350 prompts. Models saw shuffled answers without scores, corrections, model names, tools or search.</p>
             <p>Rankings cover 13,015 submissions, using the final tiers Krillion awarded. Expanded counts include 285 blanks. Point error measures the average absolute difference on the 0–100 scale.</p>
+            <p>Macro F1 averages the F1 scores for the six observed tiers equally. Accuracy measures the share of correct tier predictions. Cost covers all model requests and excludes browser fees.</p>
+            <p>{fmt(study.n_predictions)} predictions · ${study.cost.toFixed(2)} total</p>
+            <p id="kd-baseline">Always guessing Deep Cut gets {pct(study.baseline.accuracy)} accuracy and {pct(study.baseline.macro_f1)} macro F1.</p>
           </div>
         )}
-        <p>Macro F1 averages the F1 scores for the six observed tiers equally. Accuracy measures the share of correct tier predictions. Cost covers all model requests and excludes browser fees.</p>
-        <p id="kd-baseline">Always guessing Deep Cut gets {pct(study.baseline.accuracy)} accuracy and {pct(study.baseline.macro_f1)} macro F1.</p>
         <button type="button" id="kd-switch" onClick={switchStudy}>
           {games ? 'View original rarity predictions · 29 endpoints' : 'View game scores · 5 models'}
         </button>

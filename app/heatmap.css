@@ -103,6 +103,8 @@
   font: 500 11px/1.1 system-ui, sans-serif;
   color: var(--muted);
 }
+#chapter-grid.daily td:has(button),
+#chapter-grid.daily td button { cursor: pointer }
 #chapter-grid.daily td {
   padding: 1.25px;
   background: var(--bg);
@@ -121,8 +123,6 @@
   color: #f6fff9;
   font-weight: 700;
 }
-/* A transformed ancestor changes the reference frame of fixed overlays. */
-#kb-game:has(.heat-guides:not([hidden])) { transform: none !important }
 .heat-guides, .heat-tip {
   position: fixed;
   top: 0;
