@@ -26,9 +26,11 @@ export function DecisionControls({ study, games, sort, setSort }) {
           <option value="usd">Cost · lowest</option>
         </select>
       </div>
-      <div className="kd-controls">
-        <span id="kd-callout">{games ? 'Answer selection' : 'Rarity prediction'} · {study.models.length} endpoints</span>
-      </div>
+      {!games && (
+        <div className="kd-controls">
+          <span id="kd-callout">Rarity prediction · {study.models.length} endpoints</span>
+        </div>
+      )}
     </div>
   );
 }
