@@ -1,0 +1,39 @@
+model,display,previous_rank,previous_score
+google/gemini-4-neon,Gemini 4 Neon,11,536.3
+google/gemini-4-hydrogen,Gemini 4 Hydrogen,9,550.0
+google/gemini-helium,Gemini Helium,1,561.7
+alibaba/qwen4-max,Qwen 4 Max,12,535.5
+spacexai/grok-4.7,Grok 4.7,2,560.4
+openai/gpt-6.3-astra,GPT-6.3 Astra,3,559.7
+openai/gpt-6-sol,GPT-6 Sol,4,559.5
+openai/gpt-6-astra,GPT-6 Astra,5,557.9
+google/gemini-3.6-flash,Gemini 3.6 Flash,7,553.1
+openai/gpt-6.1-terra,GPT-6.1 Terra,6,555.0
+openai/gpt-6.1-sol,GPT-6.1 Sol,8,551.2
+anthropic/claude-opus-5.5,Claude Opus 5.5,10,545.9
+deepseek/deepseek-v4-pro-0813,DeepSeek V4 Pro 0813,37,224.9
+spacexai/grok-4.6,Grok 4.6,13,534.6
+deepseek/deepseek-v4.1-flash-1017,DeepSeek V4.1 Flash 1017,14,534.1
+deepseek/deepseek-v4.1-flash-1214,DeepSeek V4.1 Flash 1214,15,531.8
+google/gemini-3.1-pro-preview,Gemini 3.1 Pro Preview,16,528.2
+openai/gpt-6-luna,GPT-6 Luna,17,527.4
+google/gemini-3.5-flash-lite,Gemini 3.5 Flash Lite,18,521.1
+moonshotai/kimi-k3.1-pro,Kimi K3.1 Pro,,
+spacexai/grok-4.5,Grok 4.5,19,516.1
+openai/gpt-6.2-astra,GPT-6.2 Astra,20,514.4
+zai/glm-5.4,GLM 5.4,21,511.5
+google/gemini-3.8-flash,Gemini 3.8 Flash,22,511.3
+spacexai/grok-4.3,Grok 4.3,23,502.9
+zai/glm-5.3,GLM 5.3,24,488.8
+alibaba/qwen3.7-plus,Qwen 3.7 Plus,25,479.7
+google/gemini-4-carbon,Gemini 4 Carbon,26,478.9
+openai/gpt-6.2-sol,GPT-6.2 Sol,27,470.9
+zai/glm-5.3-flash,GLM 5.3 Flash,28,439.9
+alibaba/qwen4-35b-a3b,Qwen 4 35B A3B,33,396.9
+alibaba/qwen3.8-flash,Qwen 3.8 Flash,29,428.0
+alibaba/qwen3.8-omni-flash,Qwen 3.8 Omni Flash,30,422.3
+spacexai/grok-4.20-reasoning,Grok 4.20 Reasoning,31,419.7
+anthropic/claude-fable-5.2,Claude Fable 5.2,32,400.6
+anthropic/claude-sonnet-5.5,Claude Sonnet 5.5,34,322.6
+anthropic/claude-haiku-5.5,Claude Haiku 5.5,35,307.6
+spacexai/grok-4.20-non-reasoning,Grok 4.20 Non-Reasoning,36,275.2

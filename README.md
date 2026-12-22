@@ -32,6 +32,19 @@ Macro F1 gives equal weight to the six tiers observed among 13,015 nonblank subm
 
 Each endpoint made 13,300 predictions with no tools or search. Questions were grouped by prompt, with up to 38 shuffled answers per request and a limit of ten for Raven. Models saw the original submissions without the source model or outcome. Confirmed corrections count at the final awarded tier. The 285 blanks count only in all-slot accuracy and the full tier counts. Decision intervals use 2,000 whole-day bootstrap samples.
 
+## Run the Next.js leaderboard
+
+The [live leaderboard](https://krillionbench-nine.vercel.app/) opens on the 38 LLMs. Select **Decision model** for the answer-selection study. Click a score, time or cost header to sort. Hover, tap or focus a heatmap square for the daily score. Use the arrow keys to move between squares.
+
+With Node.js 22 and npm installed, run these commands from the repository root.
+
+```sh
+npm ci
+npm run dev
+```
+
+Open [localhost:3000](http://localhost:3000/). The app reads the score files from this repository and requires no API keys or environment variables. `npm run build` writes a static export to `out/`. The Vercel configuration publishes only that directory.
+
 ## Explore offline
 
 Clone this repository and run the following commands from its root with Python 3.11 or newer. Both scripts use only the standard library.
@@ -41,7 +54,7 @@ python3 dashboard.py
 python3 verify.py
 ```
 
-Open the generated `leaderboard.html` and expand a model for its 50 daily scores and rarity counts. Select **Decision model** for the five-model scores and expand a row for recall by tier. The original 29-endpoint study is available below the table. The verifier recomputes the rankings, intervals and paired tests from the daily scores. It also checks that each model’s rarity counts reproduce its total points across all 50 games. Verifying individual submissions would require the original game records.
+Open the simplified standalone `leaderboard.html` and expand a model for its 50 daily scores and rarity counts. Select **Decision model** for the five-model scores and expand a row for recall by tier. The original 29-endpoint study is available below the table. The verifier recomputes the rankings, intervals and paired tests from the daily scores. It also checks that each model’s rarity counts reproduce its total points across all 50 games. Verifying individual submissions would require the original game records.
 
 ## LLM results
 
@@ -106,6 +119,7 @@ API time sums the durations of the seven retained responses per game, including 
 | [decisions.csv](data/decisions.csv) | 29 | Macro F1, exact accuracy, point error, timings and cost per endpoint. |
 | [decisions.json](data/decisions.json) | 29 + 5 | Aggregate statistics and confusion matrices for both decision studies. Rows are actual tiers and columns are predicted tiers. |
 | [selection.csv](data/selection.csv) | 5 | Game leaderboard, tier prediction metrics, timings and cost. |
+| [standings.csv](data/standings.csv) | 38 | Model display names and previous LLM scores and ranks, when available. |
 | [selection_games.csv](data/selection_games.csv) | 250 | One final score per model and day. |
 
 Each game score interval uses 5,000 bootstrap samples of whole days with seed 42137. Pairwise comparisons use daily differences, exact two-sided sign-flip tests and Holm adjustment across all 703 comparisons. **398 pairs** met the adjusted 5% threshold. The intervals are unadjusted. Related topics across days may make the intervals too narrow.
@@ -113,3 +127,5 @@ Each game score interval uses 5,000 bootstrap samples of whole days with seed 42
 ## License
 
 This independent, scores-only release includes the analysis code and aggregate score tables under the [MIT License](LICENSE). Krillion and provider names belong to their respective owners. Game prompts, individual responses, screen captures, recordings and account data are excluded.
+
+The [LLM logos](public/logos/README.md), [decision provider logos](public/decision-logos/README.md), [Inter](public/fonts/Inter-LICENSE) and [VT323](public/fonts/OFL.txt) are covered by their respective licenses and trademark rights.

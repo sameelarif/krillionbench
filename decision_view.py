@@ -1,5 +1,16 @@
 """Render the decision track from aggregate scores alone."""
+import base64
 import json
+from pathlib import Path
+
+
+def provider_logos():
+    directory = Path(__file__).with_name("public") / "decision-logos"
+    return {
+        path.stem: "data:image/png;base64," + base64.b64encode(path.read_bytes()).decode("ascii")
+        for path in sorted(directory.glob("*.png"))
+    }
+
 
 STYLES = """
 #kb-tabs{display:inline-flex;gap:2px;border:1px solid #354966;border-radius:8px;background:#0a1729;padding:3px;margin-left:auto;flex:none}
@@ -16,7 +27,7 @@ STYLES = """
 html:not([data-decisions]) .kd-judge-controls,html[data-decisions] .kd-game-controls{visibility:hidden;pointer-events:none}
 html{scrollbar-gutter:stable}
 #kd-sort{font:500 13px system-ui;background:#142843;color:#dcedff;border:1px solid #304867;padding:7px 11px;border-radius:6px;cursor:pointer}
-#kd-export,#kd-switch{color:#4de3ff;text-decoration:underline;cursor:pointer;background:none;border:0;font:inherit}
+#kd-switch{color:#4de3ff;text-decoration:underline;cursor:pointer;background:none;border:0;font:inherit}
 .kd-judge-controls a{color:#4de3ff}
 .kd-judge-controls .kd-head{min-height:36px}
 .kd-legend .kd-muted{font:13px/1.5 system-ui}
@@ -36,6 +47,11 @@ html{scrollbar-gutter:stable}
 .kd-grid{display:grid;grid-template-columns:32px minmax(190px,1fr) minmax(130px,1fr) 85px 89px 84px 20px;text-align:right;gap:14px;align-items:center;padding:13px 16px}
 .kd-grid>:nth-child(-n+2){text-align:left}
 .kd-tag{display:none}
+#introduction.kd-intro{display:grid}
+.kd-intro>span{grid-area:1/1}
+.kd-grid strong{display:flex;align-items:center;gap:10px;min-width:0}
+.kd-grid strong>span{min-width:0}
+.kd-logo{width:34px;height:34px;object-fit:contain;flex:none;background:#fff;border-radius:7px;border:1px solid #344967}
 .kd-grid strong{font:600 15px system-ui;overflow-wrap:anywhere}
 .kd-grid small{display:block;color:#a1b5d4;font:12px/1.6 system-ui}
 .kd-grid>span{font:14px ui-monospace,monospace;white-space:nowrap}
@@ -66,7 +82,8 @@ html{scrollbar-gutter:stable}
 }
 @media(max-width:660px){
  .kd-grid.kd-labels{display:none}.kd-grid{grid-template-columns:21px 1fr 1fr 1fr 16px;gap:7px}
- .kd-grid strong{grid-column:2/4;font-size:14px}.kd-grid .kd-rate{grid-area:1/4;flex-direction:column;align-items:end;gap:2px}
+ .kd-logo{width:27px;height:27px;border-radius:5px}
+ .kd-grid strong{grid-column:2/4;font-size:14px;gap:7px}.kd-grid .kd-rate{grid-area:1/4;flex-direction:column;align-items:end;gap:2px}
  .kd-grid .kd-acc{grid-area:2/2}.kd-grid .kd-mae{grid-area:2/3}.kd-grid .kd-price{grid-area:2/4}
  .kd-grid .kd-arrow{grid-area:1/5}.kd-grid>span{font-size:13px}
  .kd-tag{display:block;color:#a6b7d4;font:11px system-ui}
@@ -92,7 +109,7 @@ CONTROLS = """
    <option value="usd">Cost · lowest</option>
   </select>
  </div>
- <div class="kd-controls"><span id="kd-callout"></span><button type="button" id="kd-export">Decision results ↓</button></div>
+ <div class="kd-controls"><span id="kd-callout"></span></div>
 </div>
 """
 CAPTION = """<div class="kd-judge-controls kd-muted">Macro F1 weights all six observed tiers equally. <a href="#kd-method">How it works</a></div>"""
@@ -125,6 +142,7 @@ HTML = """
 SCRIPT = """
 <script>
 (()=>{
+const logos=__DECISION_LOGOS__;
 const studies=__DECISION_JSON__, el=id=>document.getElementById(id);
 const pct=v=>(100*v).toFixed(1)+'%', fmt=v=>v.toLocaleString('en-US');
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -133,7 +151,15 @@ let d=studies.selection||studies, games=!!studies.selection;
 const sort=el("kd-sort"), oldOptions=sort.innerHTML;
 const originalCaption=document.querySelector(".kd-legend .kd-judge-controls");
 const oldCaption=originalCaption.innerHTML;
+const intro=el('introduction');
+if(intro){
+ intro.classList.add('kd-intro');
+ intro.innerHTML='<span class="kd-game-controls">38 LLMs played the same 50 Daily Dives without tools or web search. Each model generated its own answers to 350 prompts.</span><span class="kd-judge-controls"></span>';
+}
 function configure(){
+ if(intro)intro.querySelector('.kd-judge-controls').textContent=games
+  ? 'Five decision models chose answers from shuffled lists with scores hidden. Each played 50 Daily Dives without tools or web search.'
+  : '29 decision models predicted the rarity of 13,300 LLM answers across 350 prompts without tools or web search.';
  const complete=d.models.filter(m=>m.rank);
  sort.innerHTML=(games?'<option value="score">Score · highest</option>':'')+oldOptions;
  sort.value=games?'score':'macro_f1';
@@ -162,7 +188,7 @@ el('kd-switch').onclick=()=>{
  configure();renderDecision();
  document.querySelector('.kd-context').scrollIntoView();
 };
-const names={'typesafe-ai':'TypeSafe AI','nace-ai':'Nace AI','openai':'OpenAI','subquadratic':'Subquadratic','convaiinnovations':'Convai','heygen':'HeyGen','scaledown':'ScaleDown','langchain':'LangChain'};
+const names={'typesafe-ai':'TypeSafe AI','nace-ai':'Nace AI','openai':'OpenAI','subquadratic':'Subquadratic','convaiinnovations':'Convai Innovations','liquid':'Liquid AI','heygen':'HeyGen','scaledown':'ScaleDown','langchain':'LangChain'};
 function detail(m){
  if(!m.rank)return '<div class="kd-info">'+fmt(m.n)+' of '+fmt(d.slots)+' predictions</div>';
  const a=m.matrix;
@@ -184,27 +210,33 @@ function renderDecision(){
  const open=new Set([...document.querySelectorAll('#kd-list details[open]')].map(n=>n.dataset.model));
  el('kd-list').innerHTML=[...d.models].sort((a,b)=>a.rank&&b.rank?direction*(a[field]-b[field]):!!b.rank-!!a.rank).map(m=>{
   const lab=m.model.split('/')[0], accent=games?(m.score>=550?"#ffd166":m.score>=500?"#9d7bff":m.score>=450?"#ff5252":m.score>=400?"#4de3ff":m.score>=350?"#ff9f43":"#8fa3c4"):colors[Math.max(2,7-Math.floor((m.rank-1)*6/d.models.length))]||'#a6b7d4';
+  const icon=Object.hasOwn(logos,lab)?`<img class="kd-logo" src="${logos[lab]}" width="34" height="34" alt="">`:'';
   const money=m.rank?'$'+m.usd.toFixed(3):'—';
   return `<details data-model="${esc(m.model)}" ${open.has(m.model)?'open':''} style="--accent:${accent}">
    <summary class="kd-grid"><span class="kd-rank">${m.rank||'·'}</span>
-   <strong>${esc(m.name)}<small>${esc(names[lab]||lab[0].toUpperCase()+lab.slice(1))}</small></strong>
+   <strong>${icon}<span>${esc(m.name)}<small>${esc(names[lab]||lab[0].toUpperCase()+lab.slice(1))}</small></span></strong>
    <span class="kd-rate"><span class="kd-tag">${games?'Score / 700':'Macro F1'}</span><span class="kd-line"><span style="width:${pct(games?m.score/700:m.macro_f1||0)}"></span></span>${games?m.score.toFixed(2):m.rank?pct(m.macro_f1):fmt(m.n)}</span>
    <span class="kd-acc"><span class="kd-tag">${games?'Macro F1':'Accuracy'}</span>${games?pct(m.macro_f1):m.rank?pct(m.accuracy):'—'}</span>
    <span class="kd-mae"><span class="kd-tag">${games?'Accuracy':'Pt error'}</span>${games?pct(m.accuracy):m.rank?m.point_mae.toFixed(2):'—'}</span>
    <span class="kd-price"><span class="kd-tag">Cost</span>${money}</span><span class="kd-arrow">⌄</span></summary>${detail(m)}</details>`
  }).join('');
 }
-el('kd-sort').onchange=renderDecision;
-el('kd-export').onclick=()=>{
- const a=document.createElement('a');a.download='krillionbench-decisions.json';
- a.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:'application/json'}));a.click();
- setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+el('kd-sort').onchange=()=>{
+ const list=el('kd-list');
+ if(!list.animate||window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+   renderDecision();
+   return;
+ }
+ const before=new Map([...list.children].map(row=>[row.dataset.model,row.getBoundingClientRect().top]));
+ renderDecision();
+ const moved=[...list.children].map(row=>[row,before.get(row.dataset.model)-row.getBoundingClientRect().top]);
+ for(const [row,dy] of moved){
+   if(dy)row.animate([{transform:'translateY('+dy+'px)'},{transform:'translateY(0)'}],
+     {duration:420,easing:'cubic-bezier(.22,.75,.25,1)'});
+ }
 };
-const intro=el('introduction');
-if(intro)intro.textContent=studies.selection?'50 Daily Dives · 350 prompts. The 38 LLMs generated answers. Decision models chose from shuffled lists with scores hidden. Both tracks used no tools or web search.':'38 LLMs · 29 decision models · 50 Daily Dives. LLMs try to find rare answers. Decision models predict the rarity Krillion awarded each answer. Both tracks use the same 350 prompts without tools or search.';
-const method=document.querySelector('a[href="#methods"]');
-const saveGame=el('save')?.onclick;
 function switchTrack(){
+ if(location.hash==='#combined')history.replaceState(history.state,'','#games');
  const active=location.hash==='#decisions'||location.hash==='#kd-method';
  document.documentElement.toggleAttribute('data-decisions',active);
  el('kb-decision').hidden=!active; el('kb-game').hidden=active;
@@ -212,12 +244,7 @@ function switchTrack(){
   if(yes)el(id).setAttribute('aria-current','page');else el(id).removeAttribute('aria-current');
  }
  if(el('game-footer'))el('game-footer').hidden=active;
- if(method)method.href=active?'#kd-method':'#methods';
- if(el('save')){
-   const save=el('save');
-   save.lastChild.textContent=active?'Decision JSON':'Results JSON';
-   save.onclick=active?()=>el('kd-export').click():saveGame;
- }
+ if(el('save'))el('save').hidden=active;
  if(active&&!el('kd-list').children.length)renderDecision();
 }
 el('kb-tabs').addEventListener('click',event=>{
@@ -247,6 +274,7 @@ def attach(page, source, start, end):
     page = before + HTML.lstrip() + '<div id="kb-game">' + start + game + '</div>' + end + after
     page = page.replace('</style>', STYLES.lstrip() + '</style>', 1)
     raw = json.dumps(json.loads(source.read_text()), separators=(',', ':'), allow_nan=False)
-    script = SCRIPT.replace('__DECISION_JSON__', raw.replace('<', r'\u003c').replace('&', r'\u0026'))
+    script = SCRIPT.replace('__DECISION_LOGOS__', json.dumps(provider_logos(), separators=(',', ':')))
+    script = script.replace('__DECISION_JSON__', raw.replace('<', r'\u003c').replace('&', r'\u0026'))
     where = '</body>' if '</body>' in page else '</html>'
     return page.replace(where, script.lstrip() + where, 1)

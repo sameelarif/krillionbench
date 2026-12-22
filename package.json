@@ -1,0 +1,16 @@
+{
+  "name": "krillionbench",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "verify": "python3 -B verify.py"
+  },
+  "dependencies": {
+    "csv-parse": "^6.1.0",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}

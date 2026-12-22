@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+            width="36"
+            height="32"
+            viewBox="0 0 40 34"
+            fill="none"
+            stroke="#4de3ff"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path
+              d="M4 12Q25 5 31 15Q37 24 24 27L18 23L20 29L26 27M5 12Q18 22 28 19Q31 21 24 27M14 11Q10 3 2 4M16 10Q14 2 9 1M16 18L11 23M20 19L15 25M24 20L20 24M22 10L20 18M27 12L24 19M32 17L28 19"
+            />
+            <circle cx="11" cy="13" r="1.6" fill="#ffd166" stroke="none" />
+          </svg>

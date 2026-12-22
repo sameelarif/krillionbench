@@ -1,0 +1,189 @@
+/* Dense Daily Dive grid. Keep the first column and the sort controls pinned. */
+#chapters {
+  scroll-margin-top: 20px;
+}
+.heat-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding: 19px 0;
+  margin: 16px 0;
+  border-block: 1px solid var(--rule);
+}
+.heat-stats div {
+  display: grid;
+  gap: 6px;
+}
+.heat-stats dt {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 550;
+}
+.heat-stats dt::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: var(--teal);
+  border-radius: 3px;
+}
+.heat-stats div:nth-child(2) dt::before { background: var(--gold) }
+.heat-stats div:nth-child(3) dt::before { background: var(--sky) }
+.heat-stats dd {
+  margin: 0;
+  font: 600 clamp(22px, 3vw, 32px)/1.2 var(--mono);
+  letter-spacing: -.04em;
+}
+.heat-stats small {
+  margin-left: 9px;
+  color: var(--muted);
+  font: 12px/1.4 var(--mono);
+  letter-spacing: 0;
+}
+#chapter-grid.daily {
+  --name-col: 175px;
+  --unit: 16px;
+  background: var(--bg);
+  border: 0;
+  border-radius: 0;
+  scroll-padding: 45px 0 0 var(--name-col);
+}
+#chapter-grid.daily table {
+  table-layout: fixed;
+  min-width: calc(var(--name-col) + 50 * var(--unit));
+  width: 100%;
+}
+#chapter-grid.daily th:first-child {
+  width: var(--name-col);
+  min-width: var(--name-col);
+  max-width: var(--name-col);
+  padding: 0 6px 0 0;
+  background: var(--bg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: none;
+}
+#chapter-grid.daily thead th {
+  border: 0;
+  background: var(--bg);
+  vertical-align: bottom;
+  height: 44px;
+  padding-bottom: 4px;
+}
+#chapter-grid.daily thead button {
+  display: block;
+  position: relative;
+  min-width: 0;
+  min-height: 23px;
+  padding: 0;
+  font: 500 10px/1 var(--mono);
+}
+/* Month names extend over the next sticky header cell. */
+#chapter-grid.daily thead th:has(.month) { z-index: 3 }
+#chapter-grid.daily thead th:first-child { z-index: 4 }
+#chapter-grid.daily thead .month {
+  width: max-content;
+  pointer-events: none;
+  position: absolute;
+  bottom: 100%;
+  left: 2px;
+  color: var(--muted);
+  font: 550 11px/1.3 system-ui, sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+#chapter-grid.daily thead th[aria-sort] button {
+  color: var(--teal);
+  box-shadow: inset 0 -2px var(--teal);
+}
+#chapter-grid.daily tbody th {
+  font: 500 11px/1.1 system-ui, sans-serif;
+  color: var(--muted);
+}
+#chapter-grid.daily td {
+  padding: 1.25px;
+  background: var(--bg);
+}
+#chapter-grid.daily td button {
+  display: block;
+  aspect-ratio: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  border: 0;
+  border-radius: 22%;
+}
+#chapter-grid.daily .heat-row th,
+#chapter-grid.daily thead th.heat-col button {
+  color: #f6fff9;
+  font-weight: 700;
+}
+/* A transformed ancestor changes the reference frame of fixed overlays. */
+#kb-game:has(.heat-guides:not([hidden])) { transform: none !important }
+.heat-guides, .heat-tip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 19;
+}
+.heat-guides {
+  overflow: hidden;
+  contain: strict;
+}
+.heat-guides > div {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+  border-radius: 4px;
+  background: #befffb20;
+  box-shadow: inset 0 0 0 1px #edfffa9c;
+}
+.heat-guides .heat-row { width: 100%; height: var(--cell-h) }
+.heat-guides .heat-column { width: var(--cell-w); height: 100% }
+.heat-guides .heat-cell {
+  width: var(--cell-w);
+  height: var(--cell-h);
+  box-shadow: inset 0 0 0 2px #fff, inset 0 0 0 3px #06111a, 0 0 10px #69e8ed99;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .heat-tip.heat-slide, .heat-guides.heat-slide > div {
+    transition: transform 135ms cubic-bezier(.19,.8,.27,1);
+  }
+}
+.heat-tip {
+  z-index: 20;
+  width: 216px;
+  max-width: calc(100vw - 16px);
+  color: #f1fafa;
+  background: #06131cf7;
+  border: 1px solid #508187;
+  border-radius: 8px;
+  padding: 9px 13px;
+  font: 550 13px/1.5 system-ui, sans-serif;
+  box-shadow: 0 6px 24px #0008;
+}
+.heat-tip span { color: #bbccd2; display: block; font-size: 12px }
+.heat-tip strong { color: #86f8f1; font: 650 15px/1.6 var(--mono) }
+#chapters .scale {
+  height: 9px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #122735, #1d5763 50%, #69e8ed);
+}
+@media (max-width: 780px), (pointer: coarse) {
+  #chapter-grid.daily { --name-col: 128px; --unit: 26px }
+  #chapter-grid.daily thead button { min-height: 27px }
+  #chapter-grid.daily tbody th { font-size: 11px }
+}
+@media (max-width: 700px) {
+  #chapter-nav { gap: 8px }
+  #chapters select { max-width: 132px }
+  .heat-stats { gap: 6px; padding: 14px 0 }
+  .heat-stats dt { font-size: 11px; gap: 4px }
+  .heat-stats dt::before { width: 6px; height: 6px; border-radius: 2px }
+  .heat-stats small { display: block; margin: 3px 0 0; font-size: 10px }
+}
